@@ -3,12 +3,13 @@ window.AKELA_CREATOR_CONTENT = {
 };
 
 /*
-Add real videos as objects with these fields:
+Add real YouTube Shorts as objects with these fields:
 {
   slug: "short-url-name",
   title: "Video title",
-  platform: "youtube",
-  videoUrl: "https://www.youtube.com/watch?v=...",
+  platform: "youtube-shorts",
+  isShort: true,
+  videoUrl: "https://www.youtube.com/shorts/SHORT_ID",
   publishedAt: "2026-12-25",
   views: 0, // actual platform count; update with a checked date
   duration: "12:34",
@@ -19,5 +20,5 @@ Add real videos as objects with these fields:
   keyPoints: ["Key point one", "Key point two"],
   sources: [{ label: "Official source", url: "https://..." }]
 }
-Never invent view counts, upload dates, video content, or source URLs.
+Never invent view counts, upload dates, Short content, or source URLs.
 */
