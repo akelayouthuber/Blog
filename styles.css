@@ -435,3 +435,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #b65e
   .akela-language-switcher select{padding:6px 22px 6px 8px;font-size:10px}
   .akela-language-switcher small{font-size:8px}
 }
+
+/* Use the author's real Pothi cover on the homepage book feature. */
+.book-art.book-art-real{display:block;min-height:0;max-width:260px;width:100%;height:auto;padding:0;overflow:hidden;background:transparent;box-shadow:18px 18px 0 #d7ed78;transform:rotate(-1.2deg);aspect-ratio:371/477}
+.book-art.book-art-real img{display:block;width:100%;height:100%;aspect-ratio:371/477;object-fit:cover}
+@media(max-width:520px){.book-art.book-art-real{max-width:210px;min-height:0;justify-self:center}}
