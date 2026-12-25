@@ -3,9 +3,9 @@ window.AKELA_SITE_CONFIG = {
   tagline: "Socho. Samjho. Aage Badho.",
   profiles: {
     youtube: {
-      url: "https://www.youtube.com/@akelayoutuberofficial",
-      displayName: "Akela YouTuber Official",
-      handle: "@akelayoutuberofficial",
+      url: "https://www.youtube.com/@akelayoutuber",
+      displayName: "Akela YouTuber",
+      handle: "@akelayoutuber",
       description: "Official YouTube Shorts channel for short explainers, quick ideas and creator updates."
     },
     instagram: {
