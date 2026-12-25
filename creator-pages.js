@@ -60,8 +60,9 @@
     document.title=video.title+" | Akela Daily";
   }
   function renderBook() {
-    const book=config.book||{}, title=document.querySelector(".book-cover-art b"), details=document.getElementById("bookFacts"), button=document.getElementById("bookOrderButton"), note=document.getElementById("bookOrderNote");
+    const book=config.book||{}, title=document.querySelector(".book-cover-art b"), details=document.getElementById("bookFacts"), button=document.getElementById("bookOrderButton"), note=document.getElementById("bookOrderNote"), description=document.querySelector(".book-page-copy>p");
     if(title&&book.coverText)title.textContent=book.coverText;
+    if(description&&book.description)description.textContent=book.description;
     if(details)details.innerHTML='<span>Official title <b>'+escapeHtml(book.title||"To be confirmed")+'</b></span><span>Format & price <b>'+escapeHtml(book.formatPrice||"To be confirmed")+'</b></span><span>Availability <b>'+escapeHtml(book.availability||"Coming soon")+'</b></span>';
     const orderUrl=safeHttpUrl(book.orderUrl);
     if(button&&orderUrl){button.href=orderUrl;button.target="_blank";button.rel="noopener noreferrer";button.classList.remove("is-disabled");button.removeAttribute("aria-disabled");button.textContent="Order the book ↗";}
