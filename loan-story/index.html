@@ -156,8 +156,7 @@
       const form = document.getElementById("loanCallbackForm");
       if (!form) return;
       const status = document.getElementById("loanFormStatus");
-      const mail = document.getElementById("loanMailFallback");
-      const config = window.LOAN_STORY_CONFIG || {};
+            const config = window.LOAN_STORY_CONFIG || {};
       const payload = () => Object.fromEntries(new FormData(form).entries());
       const messageFor = (p) => ["Loan Story callback request","Name: " + p.name,"Phone: " + p.phone,"Email: " + (p.email || "Not supplied"),"Request: " + p.requestType,"Preferred time: " + p.preferredTime,"Message: " + (p.message || "Not supplied")].join("\n");
       const showStatus = (message, error) => { status.textContent = message; status.classList.toggle("is-error", !!error); };
@@ -168,13 +167,12 @@
         const phone = String(p.phone || "").replace(/\D/g, "");
         if (!/^[6-9]\d{9}$/.test(phone)) { form.elements.phone.setCustomValidity("Enter a valid 10-digit Indian mobile number."); form.elements.phone.reportValidity(); form.elements.phone.setCustomValidity(""); return; }
         p.phone = phone;
-        const message = messageFor(p);
-        if (config.postEndpoint) {
+                if (config.postEndpoint) {
           try {
             const response = await fetch(config.postEndpoint, {method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(p)});
             if (!response.ok) throw new Error("HTTP " + response.status);
             showStatus("Your request was submitted. Thank you — the team can follow up using the details provided."); form.reset(); return;
-          } catch (error) { showStatus("The online form endpoint could not be reached. Continue using WhatsApp or the email draft below.", true); }
+          } catch (error) { showStatus("The online form endpoint could not be reached. Please use the official Loan Story website for verified contact options.", true); }
         } else { showStatus("Online callback submission is not connected yet. Please use the official Loan Story website for verified contact options.", true); }
         return;
       });
