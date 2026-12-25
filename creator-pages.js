@@ -28,13 +28,18 @@
   }
 
   function videoCard(video, rankLabel) {
-    const slug=encodeURIComponent(video.slug||""), thumbnail=safeHttpUrl(video.thumbnailUrl);
-    const thumb=thumbnail?'<img src="'+escapeHtml(thumbnail)+'" alt="" loading="lazy">':'<span class="video-post-play">▶</span>';
-    return '<article class="video-post-card"><div class="video-post-thumb">'+thumb+'</div><div class="video-post-content">'+
+    const slug=encodeURIComponent(video.slug||"");
+    const rawUrl=safeHttpUrl(video.videoUrl);
+    const match=rawUrl&&rawUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    const videoId=match?match[1]:"";
+    const youtubeUrl=videoId?"https://www.youtube.com/shorts/"+videoId:rawUrl;
+    const thumb=videoId?"https://i.ytimg.com/vi/"+videoId+"/hqdefault.jpg":safeHttpUrl(video.thumbnailUrl);
+    const image=thumb?'<img src="'+escapeHtml(thumb)+'" alt="'+escapeHtml(video.title||"YouTube Short")+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+videoId+'/mqdefault.jpg\'">':'<span class="video-post-play">▶</span>';
+    return '<article class="video-post-card"><a class="video-post-thumb" href="'+escapeHtml(youtubeUrl||"#")+'" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube">'+image+'<span class="video-post-play">▶</span></a><div class="video-post-content">'+
       '<div class="video-post-meta">'+escapeHtml(rankLabel||video.category||"AKELA DAILY SHORT")+'</div>'+
       '<h3>'+escapeHtml(video.title||"Untitled video")+'</h3><p>'+escapeHtml(video.summary||"Original Short description and metadata.")+'</p>'+
       '<div class="video-post-stats"><span>'+escapeHtml(formatDate(video.publishedAt))+'</span><span>'+escapeHtml(formatViews(video.views))+'</span><span>'+escapeHtml(video.duration||"Duration not supplied")+'</span></div>'+
-      '<a href="watch.html?slug='+slug+'">Open this Short post ↗</a></div></article>';
+      '<a href="'+escapeHtml(youtubeUrl||"#")+'" target="_blank" rel="noopener noreferrer">▶ Watch Video on YouTube</a> <a href="watch.html?slug='+slug+'">Read this Short post ↗</a></div></article>';
   }
   function renderVideoLists() {
     const ordered=[...videos].filter(v=>v&&v.slug&&v.title).sort((a,b)=>new Date(b.publishedAt||0)-new Date(a.publishedAt||0));
@@ -50,9 +55,11 @@
     const slug=new URLSearchParams(window.location.search).get("slug")||"", video=videos.find(v=>v.slug===slug);
     if(!video)return;
     const url=safeHttpUrl(video.videoUrl), match=url&&url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-    const player=match?'<div class="video-player-frame video-short-player"><iframe src="https://www.youtube-nocookie.com/embed/'+match[1]+'" title="'+escapeHtml(video.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<div class="video-player-frame"><div class="video-player-placeholder">Open the original video on its verified platform.</div></div>';
-    const original=url?'<a class="original-video-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Watch on the original platform ↗</a>':'<span class="creator-data-note">Original video URL not supplied yet.</span>';
-    header.innerHTML='<span class="platform-label">AKELA DAILY / '+escapeHtml(video.category||"VIDEO STORY")+'</span><h1>'+escapeHtml(video.title)+'</h1><p>'+escapeHtml(video.summary||"")+'</p>';
+    const youtubeUrl=match?"https://www.youtube.com/shorts/"+match[1]:url;
+    const thumbnail=match?"https://i.ytimg.com/vi/"+match[1]+"/hqdefault.jpg":safeHttpUrl(video.thumbnailUrl);
+    const player=match?'<a class="video-player-frame video-short-player video-thumb-link" href="'+escapeHtml(youtubeUrl)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(thumbnail)+'" alt="'+escapeHtml(video.title)+'" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+match[1]+'/mqdefault.jpg\'"><span class="video-player-play">▶</span></a>':'<div class="video-player-frame"><div class="video-player-placeholder">Open the original video on its verified platform.</div></div>';
+    const original=youtubeUrl?'<a class="original-video-link" href="'+escapeHtml(youtubeUrl)+'" target="_blank" rel="noopener noreferrer">▶ Watch Video on YouTube</a>':'<span class="creator-data-note">Original video URL not supplied yet.</span>';
+    header.innerHTML='<span class="platform-label">AKELA DAILY / '+escapeHtml(video.category||"VIDEO STORY")+'</span>'+original+'<h1>'+escapeHtml(video.title)+'</h1><p>'+escapeHtml(video.summary||"")+'</p>';
     const paragraphs=Array.isArray(video.article)?video.article:[], points=Array.isArray(video.keyPoints)?video.keyPoints:[], sources=Array.isArray(video.sources)?video.sources:[], tags=Array.isArray(video.tags)?video.tags:[];
     const pHtml=paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join("");
     const pointsHtml=points.length?'<h2>Key takeaways</h2><ul class="video-keypoints">'+points.map(p=>'<li>'+escapeHtml(p)+'</li>').join("")+'</ul>':"";
