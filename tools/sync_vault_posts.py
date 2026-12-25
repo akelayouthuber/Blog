@@ -144,19 +144,17 @@ def main():
             sitemap_path.write_text(sitemap, encoding="utf-8")
     pub = os.getenv("ADSENSE_PUB_ID", "").strip()
     if pub and not re.fullmatch(r"pub-\\d{16}", pub): raise SystemExit("ADSENSE_PUB_ID must look like pub- followed by 16 digits")
+    admob_pub = os.getenv("ADMOB_PUB_ID", "").strip()
+    if admob_pub and not re.fullmatch(r"pub-\\d{16}", admob_pub): raise SystemExit("ADMOB_PUB_ID must look like pub- followed by 16 digits")
     slots = {k: os.getenv(v, "").strip() for k, v in {
         "top":"ADSENSE_SLOT_TOP","article":"ADSENSE_SLOT_ARTICLE","finance":"ADSENSE_SLOT_FINANCE","feed":"ADSENSE_SLOT_FEED"
     }.items()}
     config = {"publisherId": pub, "slots": slots, "autoAds": os.getenv("ADSENSE_AUTO_ADS_ENABLED","false").lower()=="true"}
     (ROOT / "ads-config.js").write_text("window.AKELA_ADS_CONFIG = " + json.dumps(config) + ";\\n", encoding="utf-8")
-    if pub:
-        row = f"google.com, {pub}, DIRECT, f08c47fec0942fa0\\n"
-        (ROOT / "ads.txt").write_text(row, encoding="utf-8")
-    admob_pub = os.getenv("ADMOB_PUB_ID", "").strip()
-    if admob_pub and not re.fullmatch(r"pub-\\d{16}", admob_pub): raise SystemExit("ADMOB_PUB_ID must look like pub- followed by 16 digits")
-    if admob_pub:
-        row = f"google.com, {admob_pub}, DIRECT, f08c47fec0942fa0\\n"
-        (ROOT / "app-ads.txt").write_text(row, encoding="utf-8")
+    ads_text = f"google.com, {pub}, DIRECT, f08c47fec0942fa0\\n" if pub else "# ads.txt placeholder — add a verified AdSense publisher ID before serving ads.\\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\\n"
+    app_ads_text = f"google.com, {admob_pub}, DIRECT, f08c47fec0942fa0\\n" if admob_pub else "# app-ads.txt placeholder — add a verified AdMob publisher ID only when an Android app is published.\\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\\n"
+    (ROOT / "ads.txt").write_text(ads_text, encoding="utf-8")
+    (ROOT / "app-ads.txt").write_text(app_ads_text, encoding="utf-8")
     if shorts.exists() and digest(shorts) != shorts_before: raise SystemExit("SAFETY FAILURE: Shorts manifest changed during sync")
     print(json.dumps({"added":len(added),"skipped":skipped,"shorts_manifest_sha256":shorts_before,"shorts_untouched":True},ensure_ascii=False))
     output = os.getenv("GITHUB_OUTPUT")
