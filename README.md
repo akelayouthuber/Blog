@@ -88,7 +88,8 @@ The GitHub Actions workflow `.github/workflows/vault-autopost-sync.yml` reads `a
 
 ## AdSense / AdMob configuration
 Set repository Actions variables (public configuration only):
-- `ADSENSE_PUB_ID`: your verified `pub-1234567890123456` publisher ID.
+- `ADSENSE_PUB_ID`: your verified AdSense `pub-1234567890123456` publisher ID.
+- `ADMOB_PUB_ID`: your verified AdMob publisher ID for `app-ads.txt` (configure only if you publish an Android app).
 - `ADSENSE_SLOT_TOP`, `ADSENSE_SLOT_ARTICLE`, `ADSENSE_SLOT_FINANCE`, `ADSENSE_SLOT_FEED`: numeric AdSense ad-unit IDs created in your publisher account.
 - `ADSENSE_AUTO_ADS_ENABLED`: set to `true` only after enabling and reviewing Auto ads in AdSense.
 
