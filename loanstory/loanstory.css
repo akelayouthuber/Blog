@@ -1,70 +1,91 @@
-.loan-story-page{background:#f5f4ef;color:#182b25}
-.loan-topline{background:#10231f;color:#c9d5cd;border-bottom:1px solid #294037}
-.loan-header{background:#fbfaf6}
-.loan-header .header-cta{background:#142b24;color:#f6f4ed;border-color:#142b24}
-.loan-hero{position:relative;overflow:hidden;background:#10231f;color:#f7f5ed}
-.loan-hero-pattern{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,black,transparent 80%)}
-.loan-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:7%;align-items:center;min-height:600px;padding-top:75px;padding-bottom:78px}
-.loan-eyebrow,.loan-section-kicker{display:flex;align-items:center;gap:10px;color:#bdc9bf;font-size:9px;font-weight:800;letter-spacing:1.9px}
-.loan-eyebrow span{width:25px;height:1px;background:#d58b67}
-.loan-overline{margin-top:34px;color:#d69a79;font-size:10px;font-weight:800;letter-spacing:2px}
+
+/* LOAN STORY — dedicated banking, credit and personal-finance identity */
+.loan-story-page{
+  --loan-navy:#0b1e35;--loan-blue:#17659e;--loan-teal:#0d8b73;
+  --loan-mint:#cceee2;--loan-gold:#e0bd70;--loan-paper:#f2f6f9;
+  --loan-ink:#11273c;--loan-muted:#637487;background:var(--loan-paper);color:var(--loan-ink)
+}
+.loan-topline{height:36px;background:#07172b;color:#d8e6f0;border-bottom:1px solid #284763;letter-spacing:1.4px}
+.loan-topline .live-dot{background:#43d6a7;box-shadow:0 0 0 4px #43d6a722}
+.loan-header{background:#f8fbfd;border-bottom:1px solid #d9e3ea;box-shadow:0 5px 22px #0b27410b}
+.loan-brand .brand-symbol{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#17659e,#0d8b73);color:#fff;font:700 23px 'DM Sans',sans-serif;box-shadow:0 7px 18px #17659e2e}
+.loan-brand .brand-wordmark strong{color:#0b2947;font-size:13px;letter-spacing:1.7px}
+.loan-brand .brand-wordmark small{color:#62788a;font-size:7px;letter-spacing:1.2px}
+.loan-header nav a{color:#243c52}
+.loan-header nav a:hover{color:#087b68}
+.loan-header .header-cta{background:#0b2947;border-color:#0b2947;color:#fff}
+.loan-header .header-cta:hover{background:#17659e}
+.loan-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 8%,#1b5577 0,transparent 34%),linear-gradient(118deg,#081b31 0%,#0d2e4d 55%,#075d5b 100%);color:#f4f8fb}
+.loan-hero-pattern{position:absolute;inset:0;opacity:.18;background-image:linear-gradient(#a9d0e1 1px,transparent 1px),linear-gradient(90deg,#a9d0e1 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(90deg,black,transparent 88%)}
+.loan-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:7%;align-items:center;min-height:620px;padding:76px 0 75px}
+.loan-eyebrow,.loan-section-kicker{display:flex;align-items:center;gap:10px;color:#b9d0de;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.loan-eyebrow span{width:25px;height:2px;background:#43d6a7}
+.loan-overline{margin-top:34px;color:#72ddbb;font-size:10px;font-weight:800;letter-spacing:2px}
 .loan-hero h1{margin:17px 0 21px;font:600 clamp(48px,6.2vw,78px)/1.04 var(--serif);letter-spacing:-2.5px}
-.loan-hero h1 em,.loan-section h2 em,.loan-process h2 em,.loan-cta-card h2 em{color:#d99c7c;font-weight:500}
-.loan-hero-lead{max-width:560px;color:#d0d8d0;font:15px/1.9 'Noto Sans Devanagari',sans-serif}
+.loan-hero h1 em,.loan-section h2 em,.loan-process h2 em,.loan-cta-card h2 em{color:#67d5b4;font-weight:500}
+.loan-hero-lead{max-width:570px;color:#d0e0e9;font:15px/1.9 'Noto Sans Devanagari',sans-serif}
 .loan-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:31px}
-.loan-button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:0 20px;border:1px solid transparent;border-radius:3px;font-size:11px;font-weight:800;transition:transform .2s,background .2s}
-.loan-button:hover{transform:translateY(-2px)}
-.loan-button-primary{background:#d38e6c;color:#1d2a25;border-color:#d38e6c}
-.loan-button-outline{background:transparent;border-color:#64776b;color:#f7f5ed}
-.loan-microcopy{margin-top:18px;color:#9eafa3;font-size:10px}
-.loan-visual{position:relative;min-height:390px;border:1px solid #466052;background:linear-gradient(145deg,#19382e,#29463b);display:grid;place-items:center;overflow:hidden}
-.loan-visual-top{position:absolute;top:21px;left:23px;right:23px;display:flex;justify-content:space-between;color:#aabbb0;font-size:8px;font-weight:800;letter-spacing:1.6px}
-.loan-visual-circle{position:absolute;width:310px;height:310px;right:-70px;top:30px;border:1px solid #668174;border-radius:50%;box-shadow:0 0 0 33px #66817410,0 0 0 66px #6681740b}
-.loan-card-main{position:relative;z-index:1;width:255px;min-height:260px;padding:25px;background:#f2eee4;color:#183128;box-shadow:0 24px 60px #08171266;transform:rotate(-4deg)}
-.loan-card-main small{font-size:8px;font-weight:800;letter-spacing:1.7px;color:#98745f}
+.loan-button{min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:0 20px;border:1px solid transparent;border-radius:5px;font-size:11px;font-weight:800;transition:transform .2s,background .2s,box-shadow .2s}
+.loan-button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #04142344}
+.loan-button-primary{background:linear-gradient(110deg,#65d5b1,#c2eccd);color:#092c35;border-color:#8fe1c6}
+.loan-button-outline{background:#ffffff0a;border-color:#62849b;color:#f5f9fb}
+.loan-microcopy{margin-top:18px;color:#a6c2d1;font-size:10px}
+.loan-visual{position:relative;min-height:410px;border:1px solid #5c91a2;background:linear-gradient(145deg,#123d5a,#0b665e);display:grid;place-items:center;overflow:hidden;box-shadow:0 24px 65px #03152655}
+.loan-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 48%,#7bdfbc19 48.3%,transparent 49%),repeating-linear-gradient(0deg,transparent 0 35px,#e9ffff0a 36px),repeating-linear-gradient(90deg,transparent 0 35px,#e9ffff0a 36px)}
+.loan-visual-top{position:absolute;top:21px;left:23px;right:23px;display:flex;justify-content:space-between;color:#c1dce6;font-size:8px;font-weight:800;letter-spacing:1.4px}
+.loan-visual-circle{position:absolute;width:340px;height:340px;right:-80px;top:20px;border:1px solid #a9ddcf66;border-radius:50%;box-shadow:0 0 0 26px #a9ddcf12,0 0 0 52px #a9ddcf0b,0 0 0 78px #a9ddcf08}
+.loan-card-main{position:relative;z-index:1;width:260px;min-height:278px;padding:25px;background:#f7fbfa;color:#102c40;box-shadow:0 25px 65px #061c2b77;transform:rotate(-3deg);border-radius:5px;border-top:6px solid #159b7b}
+.loan-card-main small{font-size:8px;font-weight:800;letter-spacing:1.7px;color:#587789}
 .loan-card-main strong{display:block;margin-top:18px;font:600 36px/1.05 var(--serif);letter-spacing:-1px}
-.loan-card-main strong em{color:#b36e4f}
-.loan-visual-rule{display:block;width:37px;height:2px;margin-top:21px;background:#b76e4d}
-.loan-visual-note{display:block;margin-top:13px;color:#65736a;font-size:9px;line-height:1.6}
-.loan-card-tag{position:absolute;z-index:2;right:17px;bottom:38px;display:flex;align-items:center;gap:9px;padding:12px 15px;background:#d69473;color:#182b25;transform:rotate(5deg);box-shadow:0 12px 26px #08171255}
+.loan-card-main strong em{color:#0d8b73}
+.loan-visual-rule{display:block;width:43px;height:3px;margin-top:21px;background:#159b7b}
+.loan-visual-note{display:block;margin-top:13px;color:#5c7080;font-size:9px;line-height:1.6}
+.loan-card-tag{position:absolute;z-index:2;right:17px;bottom:35px;display:flex;align-items:center;gap:9px;padding:11px 16px;background:#e5c477;color:#102d43;transform:rotate(4deg);box-shadow:0 12px 26px #061d2d66;border-radius:4px}
 .loan-card-tag b{font:600 30px var(--serif)}
 .loan-card-tag span{font-size:9px;font-weight:800;line-height:1.3}
-.loan-visual-index{position:absolute;bottom:17px;left:20px;color:#aabbb0;font-size:8px;font-weight:700;letter-spacing:1.8px}
-.loan-hero-bottom{border-top:1px solid #395146;background:#142b24}
-.loan-hero-bottom .wrap{min-height:51px;display:flex;align-items:center;gap:21px;color:#bdcabe;font-size:8px;font-weight:800;letter-spacing:1.5px}
-.loan-hero-bottom i{color:#d99c7c;font-style:normal}
-.loan-section{padding-top:86px;padding-bottom:92px}
+.loan-visual-index{position:absolute;bottom:17px;left:20px;color:#c3d9e0;font-size:8px;font-weight:700;letter-spacing:1.8px}
+.loan-hero-bottom{border-top:1px solid #39647c;background:#071d32}
+.loan-hero-bottom .wrap{min-height:53px;display:flex;align-items:center;gap:21px;color:#c1d7e2;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.loan-hero-bottom i{color:#64d7b6;font-style:normal}
+.loan-section{padding:88px 0 92px}
 .loan-section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:32px}
-.loan-section-kicker{color:#a66e50}
-.loan-section h2,.loan-process h2,.loan-cta-card h2{margin-top:13px;color:#172d25;font:600 clamp(38px,4.8vw,58px)/1.05 var(--serif);letter-spacing:-1.6px}
-.loan-section-head>p{max-width:410px;color:#65746a;font:13px/1.9 'Noto Sans Devanagari',sans-serif}
+.loan-section-kicker{color:#107c75}
+.loan-section h2,.loan-process h2,.loan-cta-card h2{margin-top:13px;color:#102c47;font:600 clamp(38px,4.8vw,58px)/1.05 var(--serif);letter-spacing:-1.6px}
+.loan-section-head>p{max-width:410px;color:#62768a;font:13px/1.9 'Noto Sans Devanagari',sans-serif}
 .loan-service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.loan-service-card{position:relative;min-height:250px;display:flex;flex-direction:column;padding:23px;background:#fffefa;border:1px solid #e4e2d9;transition:transform .2s,box-shadow .2s}
-.loan-service-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #172d2512}
-.loan-service-number{color:#a0a69b;font-size:9px;font-weight:800;letter-spacing:1px}
-.loan-service-icon{position:absolute;top:18px;right:20px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#eef0e8;color:#a66e50;font-size:17px}
-.loan-service-card h3{max-width:185px;margin:35px 0 10px;color:#19352b;font:600 22px/1.13 var(--serif)}
-.loan-service-card p{color:#6e796f;font-size:11px;line-height:1.7}
-.loan-service-card>b{display:flex;justify-content:space-between;margin-top:auto;padding-top:17px;color:#9f6447;font-size:9px}
-.loan-process{padding:84px 0;background:#e9e9df}
+.loan-service-card{position:relative;min-height:258px;display:flex;flex-direction:column;padding:23px;background:#fff;border:1px solid #dce6ec;border-top:3px solid #1d79aa;border-radius:5px;box-shadow:0 8px 24px #16375308;transition:transform .2s,box-shadow .2s}
+.loan-service-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #16375314}
+.loan-service-number{color:#7890a0;font-size:9px;font-weight:800;letter-spacing:1px}
+.loan-service-icon{position:absolute;top:18px;right:20px;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#e4f3ef;color:#0c826d;font-size:17px}
+.loan-service-card h3{max-width:190px;margin:35px 0 10px;color:#102f4b;font:600 22px/1.13 var(--serif)}
+.loan-service-card p{color:#637789;font-size:11px;line-height:1.7}
+.loan-service-card>b{display:flex;justify-content:space-between;margin-top:auto;padding-top:17px;color:#0b7969;font-size:9px}
+.loan-process{padding:86px 0;background:linear-gradient(135deg,#e5eff5,#e3f1ed)}
 .loan-process-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:10%}
 .loan-process h2{margin-bottom:18px}
-.loan-process-grid>div:first-child>p{max-width:380px;color:#65746a;font:13px/1.9 'Noto Sans Devanagari',sans-serif}
-.loan-text-link{display:inline-flex;gap:22px;margin-top:25px;color:#a45f42;font-size:10px;font-weight:800}
-.loan-check-list article{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid #cdd1c6}
+.loan-process-grid>div:first-child>p{max-width:380px;color:#5e7487;font:13px/1.9 'Noto Sans Devanagari',sans-serif}
+.loan-text-link{display:inline-flex;gap:22px;margin-top:25px;color:#087c71;font-size:10px;font-weight:800}
+.loan-check-list article{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid #c5d5de}
 .loan-check-list article:first-child{padding-top:0}
-.loan-check-list article>b{color:#b16e4f;font:600 24px var(--serif)}
-.loan-check-list h3{margin:0 0 5px;color:#20372d;font:600 19px var(--serif)}
-.loan-check-list p{margin:0;color:#69756b;font:11px/1.8 'Noto Sans Devanagari',sans-serif}
+.loan-check-list article>b{color:#108979;font:600 24px var(--serif)}
+.loan-check-list h3{margin:0 0 5px;color:#153751;font:600 19px var(--serif)}
+.loan-check-list p{margin:0;color:#617789;font:11px/1.8 'Noto Sans Devanagari',sans-serif}
 .loan-cta-section{padding-bottom:60px}
-.loan-cta-card{display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center;padding:42px 45px;background:#142b24;color:#f6f4ed}
-.loan-cta-card h2{color:#f6f4ed}
-.loan-cta-card p{max-width:480px;color:#c4d0c6;font:13px/1.8 'Noto Sans Devanagari',sans-serif}
+.loan-cta-card{display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center;padding:42px 45px;background:linear-gradient(120deg,#0b2340,#0d5653);color:#f6fafe;border-radius:8px;box-shadow:0 18px 42px #0d2e4514}
+.loan-cta-card h2{color:#f6fafe}
+.loan-cta-card p{max-width:480px;color:#c9dce4;font:13px/1.8 'Noto Sans Devanagari',sans-serif}
 .loan-cta-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.loan-phone{color:#f6f4ed;font-size:14px;font-weight:800;letter-spacing:.8px}
-.loan-cta-actions small{color:#a7b5ab;font-size:9px}
-.loan-disclaimer{margin:20px 2px 0;color:#68746b;font-size:10px;line-height:1.85}
-.loan-footer .footer-bottom{display:flex;justify-content:space-between;padding-top:16px;padding-bottom:18px;color:#828b80;font-size:9px;border-top:1px solid #e6e4dc}
+.loan-phone{color:#f6fafe;font-size:14px;font-weight:800;letter-spacing:.8px}
+.loan-cta-actions small{color:#b3c9d3;font-size:9px}
+.loan-disclaimer{margin:20px 2px 0;color:#687d8d;font-size:10px;line-height:1.85}
+.loan-footer{background:#07172b;color:#d9e6ed}
+.loan-footer .footer-main{padding-top:48px;padding-bottom:38px}
+.loan-footer .brand-wordmark strong{color:#f4fbff}
+.loan-footer .brand-wordmark small{color:#a8bfcd}
+.loan-footer .footer-main>p{color:#b5c8d2}
+.loan-footer .footer-nav a,.loan-footer .footer-social a{color:#ccdae2}
+.loan-footer .footer-social span{color:#74d5b4}
+.loan-footer .footer-bottom{display:flex;justify-content:space-between;padding:16px 0 18px;color:#93aab8;font-size:9px;border-top:1px solid #253e52}
 @media(max-width:900px){.loan-hero-grid{gap:4%;grid-template-columns:1fr .9fr}.loan-service-grid{grid-template-columns:repeat(2,1fr)}.loan-cta-card{padding:33px}}
-@media(max-width:650px){.loan-hero-grid{grid-template-columns:1fr;gap:35px;padding-top:50px;padding-bottom:45px}.loan-hero h1{font-size:clamp(48px,13vw,65px)}.loan-visual{min-height:340px}.loan-hero-bottom .wrap{gap:10px;justify-content:center;font-size:6px;letter-spacing:1px}.loan-section{padding-top:59px;padding-bottom:62px}.loan-section-head{align-items:start;flex-direction:column;gap:14px}.loan-service-grid{grid-template-columns:1fr 1fr}.loan-service-card{min-height:235px;padding:17px}.loan-service-card h3{font-size:20px}.loan-process{padding:60px 0}.loan-process-grid{grid-template-columns:1fr;gap:35px}.loan-cta-card{grid-template-columns:1fr;padding:27px 22px;gap:20px}.loan-footer .footer-bottom{gap:15px;flex-wrap:wrap}}
+@media(max-width:650px){.loan-hero-grid{grid-template-columns:1fr;gap:35px;padding:50px 0 45px}.loan-hero h1{font-size:clamp(48px,13vw,65px)}.loan-visual{min-height:340px}.loan-hero-bottom .wrap{gap:10px;justify-content:center;flex-wrap:wrap;padding:10px 0;font-size:6px;letter-spacing:1px}.loan-section{padding:59px 0 62px}.loan-section-head{align-items:start;flex-direction:column;gap:14px}.loan-service-grid{grid-template-columns:1fr 1fr}.loan-service-card{min-height:235px;padding:17px}.loan-service-card h3{font-size:20px}.loan-process{padding:60px 0}.loan-process-grid{grid-template-columns:1fr;gap:35px}.loan-cta-card{grid-template-columns:1fr;padding:27px 22px;gap:20px}.loan-footer .footer-bottom{gap:15px;flex-wrap:wrap}}
 @media(max-width:420px){.loan-service-grid{grid-template-columns:1fr}.loan-service-card{min-height:190px}.loan-visual{min-height:310px}.loan-card-main{width:230px}.loan-card-main strong{font-size:32px}}
