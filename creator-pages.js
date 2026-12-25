@@ -2,7 +2,16 @@
   "use strict";
   const config = window.AKELA_SITE_CONFIG || {};
   const content = window.AKELA_CREATOR_CONTENT || { videos: [] };
-  const videos = Array.isArray(content.videos) ? content.videos : [];
+  const curatedVideos = Array.isArray(content.videos) ? content.videos : [];
+  const manifestVideos = Array.isArray(window.AKELA_SHORTS_DATA) ? window.AKELA_SHORTS_DATA.map(function(item) {
+    return { slug:item.slug, title:item.title, platform:"youtube-shorts", isShort:true,
+      videoUrl:"https://www.youtube.com/shorts/"+item.video_id, publishedAt:item.upload_date, views:item.view_count, duration:"",
+      category:item.channel, thumbnailUrl:"https://i.ytimg.com/vi/"+item.video_id+"/hqdefault.jpg", summary:item.summary,
+      descriptionSource:"youtube-shorts", article:["This archive card uses the supplied verified Shorts manifest metadata.","No transcript or full video description was supplied; no unseen video content is inferred."],
+      keyPoints:[], sources:[], tags:["YouTube Shorts","Verified manifest"] };
+  }) : [];
+  const curatedSlugs = new Set(curatedVideos.map(function(item) { return item.slug; }));
+  const videos = curatedVideos.concat(manifestVideos.filter(function(item) { return !curatedSlugs.has(item.slug); }));
   const profiles = config.profiles || {};
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const safeHttpUrl = (value) => { try { const url = new URL(String(value || "")); return ["http:","https:"].includes(url.protocol) ? url.href : ""; } catch { return ""; } };
