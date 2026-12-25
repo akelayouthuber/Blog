@@ -5,3 +5,13 @@
 /loanstory /loanstory/ 301
 /book.html /books/ 301
 /p/* /p/index.html 200
+/privacy-policy /privacy-policy/ 301
+/privacy-policy/ /legal/index.html 200
+/terms /terms/ 301
+/terms/ /legal/index.html 200
+/disclaimer /disclaimer/ 301
+/disclaimer/ /legal/index.html 200
+/about /about/ 301
+/about/ /about.html 200
+/contact /contact/ 301
+/contact/ /legal/index.html 200
