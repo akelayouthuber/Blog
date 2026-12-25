@@ -50,3 +50,10 @@ Akela Daily is an independent project. It must not modify or merge with the sepa
 
 ## Advertising inventory
 The homepage contains two clearly labelled responsive ad placeholders (a leaderboard placement and an in-feed placement). These are layout reservations only; no ad network is loaded and no revenue is generated yet. Replace them with approved ad-network code only after publisher approval and policy review. Do not place ads where they imitate navigation, article controls, or enquiry submit buttons.
+
+
+## Connected site: Loan Story
+Akela Daily links to the separate Loan Story site for visitors who want personal loan/insurance guidance. The two sites remain independently branded and independently operated; Loan Story owns and processes its own enquiries. Cross-links do not imply lender affiliation or loan approval.
+
+## Advertising placements
+The homepage reserves clearly labelled responsive ad inventory. These are placeholders only; no ad network script, publisher account, or revenue tracking is connected yet. Keep ad units visually separate from navigation, editorial controls, video controls, and enquiry buttons.
