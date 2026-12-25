@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://akela-daily.pages.dev/sitemap.xml
