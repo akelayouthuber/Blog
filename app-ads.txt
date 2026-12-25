@@ -1,0 +1,3 @@
+# app-ads.txt placeholder — app publisher ID and authorized seller details must be added before serving ads.
+# Required format example (replace with verified account details):
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
