@@ -113,6 +113,8 @@ def main():
             if match and match.group(1) == channel: slug = match.group(2)
             elif parsed.path: skipped.append({"line": number, "reason": "cross_channel_or_invalid_blog_url"}); continue
         slug = slug or safe_slug(title, identity)
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", slug):
+            skipped.append({"line": number, "reason": "unsafe_slug"}); continue
         key = (channel, slug)
         if key in route_keys or (ROOT / "p" / channel / slug / "index.html").exists():
             skipped.append({"line": number, "reason": "route_already_exists"}); continue
