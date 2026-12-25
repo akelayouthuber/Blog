@@ -1,4 +1,114 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+/* AKELA DAILY — publication-grade channel design system */
+:root{--hub-radius:18px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body[data-channel-id]{font:16px/1.78 Inter,"Noto Sans Devanagari",sans-serif;background:var(--page-bg);color:var(--ink)}
+body[data-channel-id] .site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;min-height:72px;padding:10px clamp(15px,4vw,48px);background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 8px 28px #0b12200c}
+body[data-channel-id] .site-header nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+body[data-channel-id] .site-header nav a{padding:8px 11px;border-radius:999px;color:var(--muted);font:700 10px Inter,sans-serif;text-decoration:none;transition:.2s}
+body[data-channel-id] .site-header nav a:hover{background:var(--tint);color:var(--accent);transform:translateY(-1px)}
+body[data-channel-id] .header-cta{white-space:nowrap;border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:#fff;padding:11px 15px;font:800 10px Inter,sans-serif}
+body[data-channel-id] .hub-hero{background:var(--hero)!important;color:var(--hero-ink);padding:clamp(55px,8vw,100px) 0;border:0}
+body[data-channel-id] .hub-hero h1{max-width:900px;font:600 clamp(48px,7.5vw,92px)/.99 var(--display);letter-spacing:-.05em}
+body[data-channel-id] .hub-intro{max-width:700px;color:var(--hero-muted);font:400 17px/1.8 Inter,"Noto Sans Devanagari",sans-serif}
+body[data-channel-id] .hub-crumb,body[data-channel-id] .hub-topic{font-family:var(--mono);letter-spacing:.1em}
+body[data-channel-id] .hub-crumb a{color:var(--accent-soft)}
+body[data-channel-id] .hub-hero-side{padding:26px;border-radius:var(--hub-radius);background:var(--hero-card);border:1px solid var(--hero-line);box-shadow:0 20px 60px #0002}
+body[data-channel-id] .hub-hero-side strong{color:var(--accent-soft);font:600 clamp(25px,3vw,36px) var(--display)}
+body[data-channel-id] .hub-quicknav{position:sticky;top:72px;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 5px 18px #0b122008}
+body[data-channel-id] .hub-quicknav-inner{gap:9px;padding:12px 0}
+body[data-channel-id] .hub-quicknav a{padding:9px 13px;border-radius:999px;background:var(--tint);color:var(--ink);font:700 10px Inter,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}
+body[data-channel-id] .hub-quicknav a:hover{background:var(--accent);color:#fff}
+body[data-channel-id] .hub-section{padding:clamp(54px,7vw,88px) 0}
+body[data-channel-id] .hub-section h2{color:var(--ink);font:600 clamp(36px,5vw,62px)/1.08 var(--display);letter-spacing:-.045em}
+body[data-channel-id] .hub-section h2 em{color:var(--accent);font-style:normal}
+body[data-channel-id] .hub-section-head p{color:var(--muted);font:400 15px/1.8 Inter,"Noto Sans Devanagari",sans-serif}
+body[data-channel-id] .hub-section-number{color:var(--accent);font:700 10px JetBrains Mono,monospace;letter-spacing:.08em}
+body[data-channel-id] .hub-purpose-card,body[data-channel-id] .hub-pillar-card,body[data-channel-id] .hub-video-card,body[data-channel-id] .hub-daily-card,body[data-channel-id] .hub-empty{border:1px solid var(--line);border-radius:var(--hub-radius);box-shadow:0 10px 34px #0b12200a;overflow:hidden}
+body[data-channel-id] .hub-purpose-card{background:var(--surface);padding:clamp(22px,3vw,34px)}
+body[data-channel-id] .hub-purpose-card h3,body[data-channel-id] .hub-pillar-card h3,body[data-channel-id] .hub-empty h3{color:var(--ink);font-family:var(--display)}
+body[data-channel-id] .hub-purpose-card p,body[data-channel-id] .hub-pillar-card p{color:var(--muted);font:400 14px/1.85 Inter,"Noto Sans Devanagari",sans-serif}
+body[data-channel-id] .hub-thought-card{padding:clamp(25px,4vw,42px);border-radius:var(--hub-radius);box-shadow:0 16px 36px #0b122018}
+body[data-channel-id] .hub-thought-card blockquote{font:600 clamp(24px,3vw,38px)/1.35 var(--display)}
+body[data-channel-id] .hub-pillars{gap:15px}
+body[data-channel-id] .hub-pillar-card{min-height:190px;padding:24px;background:var(--surface);transition:transform .22s,box-shadow .22s,border-color .22s}
+body[data-channel-id] .hub-pillar-card:hover,body[data-channel-id] .hub-video-card:hover,body[data-channel-id] .hub-daily-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px #0b122018;border-color:var(--accent)}
+body[data-channel-id] .hub-pillar-card span{display:inline-flex;padding:6px 9px;border-radius:8px;background:var(--tint);color:var(--accent);font:700 11px JetBrains Mono,monospace}
+body[data-channel-id] .hub-pillar-card h3{font-size:22px;margin:18px 0 9px}
+body[data-channel-id] .hub-videos-section{background:var(--section-bg)}
+body[data-channel-id] .hub-video-grid{gap:18px}
+body[data-channel-id] .hub-video-card{background:var(--surface);box-shadow:0 12px 34px #0b122010;transition:transform .22s,box-shadow .22s}
+body[data-channel-id] .hub-video-copy{padding:22px}
+body[data-channel-id] .hub-label,body[data-channel-id] .hub-video-meta{font:700 10px JetBrains Mono,monospace;color:var(--accent);letter-spacing:.06em}
+body[data-channel-id] .hub-video-copy h3{color:var(--ink);font:700 22px/1.25 var(--display)}
+body[data-channel-id] .hub-video-copy p{color:var(--muted);font:400 13px/1.7 Inter,sans-serif}
+body[data-channel-id] .hub-video-actions a{display:inline-flex;padding:10px 13px;border:1px solid var(--line);border-radius:999px;background:var(--tint);color:var(--accent);font:700 10px Inter,sans-serif;text-decoration:none}
+body[data-channel-id] .hub-video-actions a:hover{background:var(--accent);color:#fff}
+body[data-channel-id] .hub-archive-tools{padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+body[data-channel-id] .hub-archive-tools span{color:var(--muted);font:700 10px JetBrains Mono,monospace}
+body[data-channel-id] .hub-daily-section{background:var(--hero)!important;color:var(--hero-ink)}
+body[data-channel-id] .hub-daily-section .hub-section-head h2{color:var(--hero-ink)}
+body[data-channel-id] .hub-daily-section .hub-section-head p{color:var(--hero-muted)}
+body[data-channel-id] .hub-daily-card{padding:clamp(22px,4vw,38px);background:var(--surface);color:var(--ink);border-top:4px solid var(--accent);transition:transform .2s,box-shadow .2s}
+body[data-channel-id] .hub-daily-card h3{color:var(--ink);font:700 clamp(25px,3.8vw,42px)/1.15 var(--display)}
+body[data-channel-id] .hub-daily-summary{color:var(--muted);font:600 16px/1.8 Inter,"Noto Sans Devanagari",sans-serif}
+body[data-channel-id] .hub-daily-body{max-width:900px;color:var(--ink);font:400 15px/1.9 Inter,"Noto Sans Devanagari",sans-serif}
+body[data-channel-id] .hub-tag{padding:7px 11px;border-radius:999px;background:var(--tint);color:var(--accent);font:700 9px JetBrains Mono,monospace}
+body[data-channel-id] .hub-note{color:var(--muted);font:400 12px/1.7 Inter,sans-serif}
+body[data-channel-id] .site-footer{background:var(--hero)!important;color:var(--hero-muted);border-top:1px solid var(--hero-line)}
+body[data-channel-id] .site-footer .brand-wordmark strong{color:var(--hero-ink)}
+body[data-channel-id] .site-footer .brand-wordmark small,body[data-channel-id] .site-footer .footer-main>p{color:var(--hero-muted)}
+body[data-channel-id] .site-footer a{color:var(--hero-muted)}
+body[data-channel-id] .site-footer a:hover{color:var(--accent-soft)}
+body[data-channel-id] .hub-profile-button{min-width:160px;padding:14px 17px;border-radius:12px;background:var(--accent);color:#fff;border:1px solid var(--accent);box-shadow:0 8px 24px #0002}
+body[data-channel-id] .hub-profile-button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+body[data-channel-id] .hub-profile-button span,body[data-channel-id] .hub-profile-button b,body[data-channel-id] .hub-profile-button i{color:inherit}
+body[data-channel-id] .hub-empty{padding:35px;background:var(--surface);color:var(--ink)}
+body[data-channel-id] .hub-empty p{color:var(--muted);font:400 14px/1.8 Inter,sans-serif}
+body[data-channel-id] .hub-empty-mark{background:var(--tint);color:var(--accent)}
+/* Editorial — warm paper / literary magazine */
+body[data-channel-id="akelayoutuber"]{--page-bg:#FAF7F2;--surface:#fffdf9;--section-bg:#f1ece4;--ink:#1F2937;--muted:#59616c;--line:#e8dfd4;--tint:#f4e9df;--accent:#C2410C;--accent-soft:#f2b18e;--hero:#252522;--hero-card:#33332e;--hero-line:#5a554c;--hero-ink:#faf7f2;--hero-muted:#d8d1c6;--display:Lora,Georgia,serif;--mono:"DM Mono",monospace}
+body[data-channel-id="akelayoutuber"] .hub-hero h1,body[data-channel-id="akelayoutuber"] .hub-section h2,body[data-channel-id="akelayoutuber"] .hub-daily-card h3{font-family:Lora,Georgia,serif;font-weight:500}
+body[data-channel-id="akelayoutuber"] .hub-thought-card{background:#f0e4d7;color:#2a2927;border-left:5px solid #C2410C}
+body[data-channel-id="akelayoutuber"] .hub-purpose-card{border-left:4px solid #C2410C}
+/* Tech — deep slate and cyan */
+body[data-channel-id="akelayoutubertech"]{--page-bg:#0B1220;--surface:#111B2E;--section-bg:#0e192a;--ink:#E2E8F0;--muted:#a8b8ca;--line:#26364d;--tint:#172b43;--accent:#38BDF8;--accent-soft:#7dd3fc;--hero:#08111f;--hero-card:#111f33;--hero-line:#28445f;--hero-ink:#f1f7ff;--hero-muted:#b8c8d8;--display:Space Grotesk,sans-serif;--mono:"JetBrains Mono",monospace}
+body[data-channel-id="akelayoutubertech"] .hub-hero{background-image:linear-gradient(#38bdf812 1px,transparent 1px),linear-gradient(90deg,#38bdf812 1px,transparent 1px),linear-gradient(125deg,#08111f,#10283d)!important;background-size:32px 32px,32px 32px,auto}
+body[data-channel-id="akelayoutubertech"] .hub-thought-card{background:#132a40;color:#e2e8f0;border-left:4px solid #38BDF8}
+/* Bikes — asphalt, steel and racing orange */
+body[data-channel-id="bikesauto"]{--page-bg:#141619;--surface:#1E2228;--section-bg:#191d22;--ink:#f3f4f6;--muted:#b4bac3;--line:#353b44;--tint:#30261e;--accent:#F97316;--accent-soft:#fdba74;--hero:#101215;--hero-card:#1e2228;--hero-line:#44464a;--hero-ink:#fff;--hero-muted:#c4c7cc;--display:"Barlow Condensed",sans-serif;--mono:"DM Mono",monospace}
+body[data-channel-id="bikesauto"] .hub-hero{background:repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 26px),linear-gradient(120deg,#141619,#242930 65%,#3a2418)!important;border-bottom:5px solid #F97316}
+body[data-channel-id="bikesauto"] .hub-hero h1{text-transform:uppercase;letter-spacing:-.02em}
+body[data-channel-id="bikesauto"] .hub-thought-card{background:#252a31;color:#fff;border-left:5px solid #F97316}
+body[data-channel-id="bikesauto"] .hub-pillar-card{border-top:3px solid #F97316}
+/* Jugad — kraft workbench / blueprint / safety yellow */
+body[data-channel-id="bhaikejugad"]{--page-bg:#F6F4EE;--surface:#fffefa;--section-bg:#eeeae0;--ink:#202b3a;--muted:#586577;--line:#ddd7c9;--tint:#e7edff;--accent:#1D4ED8;--accent-soft:#FACC15;--hero:#202b3a;--hero-card:#2c394d;--hero-line:#53637a;--hero-ink:#fff;--hero-muted:#d7dfeb;--display:Space Grotesk,sans-serif;--mono:"DM Mono",monospace}
+body[data-channel-id="bhaikejugad"] .hub-hero{background-image:linear-gradient(#dbeafe15 1px,transparent 1px),linear-gradient(90deg,#dbeafe15 1px,transparent 1px),linear-gradient(125deg,#202b3a,#344a66)!important;background-size:28px 28px,28px 28px,auto}
+body[data-channel-id="bhaikejugad"] .hub-thought-card{background:#FACC15;color:#1e293b;border-left:5px solid #1D4ED8}
+body[data-channel-id="bhaikejugad"] .hub-pillar-card{border-top:3px solid #1D4ED8}
+/* Hisab — mint, emerald and gold */
+body[data-channel-id="bhaikahisab"]{--page-bg:#F4F9F6;--surface:#fff;--section-bg:#eaf3ee;--ink:#1E293B;--muted:#5b6c66;--line:#d7e5dc;--tint:#e2f2e9;--accent:#065F46;--accent-soft:#d6f5e5;--hero:#07382e;--hero-card:#0b493b;--hero-line:#2d7561;--hero-ink:#f4fff8;--hero-muted:#c8e3d4;--display:Inter,sans-serif;--mono:"DM Mono",monospace}
+body[data-channel-id="bhaikahisab"] .hub-hero{background-image:radial-gradient(circle at 85% 10%,#d6a94b30,transparent 25%),linear-gradient(120deg,#07382e,#0b5c45)!important}
+body[data-channel-id="bhaikahisab"] .hub-thought-card{background:#e2f2e9;color:#064e3b;border-left:5px solid #B45309}
+body[data-channel-id="bhaikahisab"] .hub-pillar-card{border-top:3px solid #065F46}
+/* Mystery — midnight dossier / parchment / crimson seal */
+body[data-channel-id="unsolvedcasemistry"]{--page-bg:#121212;--surface:#1d1c1a;--section-bg:#181715;--ink:#f2eadb;--muted:#c1b7a4;--line:#39352e;--tint:#302a22;--accent:#D6C7A9;--accent-soft:#e7d8b8;--hero:#101010;--hero-card:#211f1c;--hero-line:#51473a;--hero-ink:#f5eddf;--hero-muted:#c9bda9;--display:Lora,Georgia,serif;--mono:"DM Mono",monospace}
+body[data-channel-id="unsolvedcasemistry"] .hub-hero{background-image:linear-gradient(90deg,#991b1b25 1px,transparent 1px),linear-gradient(#d6c7a911 1px,transparent 1px),linear-gradient(125deg,#121212,#24211d)!important;background-size:36px 36px,36px 36px,auto;border-bottom:3px solid #991B1B}
+body[data-channel-id="unsolvedcasemistry"] .hub-thought-card{background:#29241f;color:#f2eadb;border-left:5px solid #991B1B}
+body[data-channel-id="unsolvedcasemistry"] .hub-pillar-card{border-left:3px solid #991B1B}
+/* Official — vertical video studio / coral */
+body[data-channel-id="akelayoutuberofficial"]{--page-bg:#0F0F12;--surface:#19191f;--section-bg:#141419;--ink:#f6f6f8;--muted:#b6b6c2;--line:#34343e;--tint:#2a1d22;--accent:#EF4444;--accent-soft:#ff8585;--hero:#0c0c10;--hero-card:#1b1b22;--hero-line:#4a2b30;--hero-ink:#fff;--hero-muted:#c9c8d1;--display:Space Grotesk,sans-serif;--mono:"DM Mono",monospace}
+body[data-channel-id="akelayoutuberofficial"] .hub-hero{background:radial-gradient(ellipse at 80% 15%,#ef44442a,transparent 36%),linear-gradient(125deg,#0f0f12,#202027)!important;border-bottom:5px solid #EF4444}
+body[data-channel-id="akelayoutuberofficial"] .hub-video-card{grid-template-columns:minmax(130px,190px) 1fr;max-width:850px}
+body[data-channel-id="akelayoutuberofficial"] .hub-video-image{aspect-ratio:9/16;min-height:0;height:auto;background:#1b1116}
+body[data-channel-id="akelayoutuberofficial"] .hub-video-image img{height:100%;min-height:0;aspect-ratio:9/16;object-fit:cover}
+body[data-channel-id="akelayoutuberofficial"] .hub-thought-card{background:#2a171c;color:#fff;border-left:5px solid #EF4444}
+body[data-channel-id="akelayoutuberofficial"] .hub-pillar-card{border-top:3px solid #EF4444}
+@media(max-width:900px){body[data-channel-id] .hub-hero-inner{grid-template-columns:1fr 230px}body[data-channel-id] .hub-video-grid,body[data-channel-id] .hub-archive-grid{grid-template-columns:1fr}}
+@media(max-width:700px){body[data-channel-id] .site-header{gap:8px;min-height:66px;flex-wrap:wrap;padding:9px 15px}body[data-channel-id] .site-header nav{order:4;width:100%;overflow:auto;flex-wrap:nowrap;padding:3px 0}body[data-channel-id] .site-header nav a{white-space:nowrap}body[data-channel-id] .header-cta{padding:9px 12px}body[data-channel-id] .hub-quicknav{top:112px}body[data-channel-id] .hub-hero-inner{grid-template-columns:1fr}body[data-channel-id] .hub-hero h1{font-size:clamp(46px,13vw,68px)}body[data-channel-id] .hub-intro{font-size:16px}body[data-channel-id] .hub-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-channel-id] .hub-purpose-grid{grid-template-columns:1fr}body[data-channel-id] .hub-video-card{grid-template-columns:118px minmax(0,1fr)}body[data-channel-id="akelayoutuberofficial"] .hub-video-card{grid-template-columns:115px minmax(0,1fr)}body[data-channel-id] .hub-section-head{display:block}body[data-channel-id] .hub-section-head p{margin-top:12px}body[data-channel-id] .hub-daily-body{font-size:15px}}
+@media(max-width:430px){body[data-channel-id] .hub-pillars{grid-template-columns:1fr}body[data-channel-id] .hub-video-card{grid-template-columns:1fr}body[data-channel-id] .hub-video-image,body[data-channel-id] .hub-video-image img{height:185px;min-height:185px}body[data-channel-id="akelayoutuberofficial"] .hub-video-card{grid-template-columns:108px minmax(0,1fr)}body[data-channel-id="akelayoutuberofficial"] .hub-video-image,body[data-channel-id="akelayoutuberofficial"] .hub-video-image img{height:auto;min-height:0}}
+
 .channel-hub-page{background:#f6f4ef;color:#17251f}
 .hub-shell{width:min(1180px,calc(100% - 44px));margin:0 auto}
 .hub-hero{position:relative;overflow:hidden;padding:78px 0 74px;background:#17251f;color:#f6f4ef}
