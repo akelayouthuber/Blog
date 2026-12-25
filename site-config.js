@@ -6,7 +6,7 @@ window.AKELA_SITE_CONFIG = {
       url: "https://www.youtube.com/@akelayoutuberofficial",
       displayName: "Akela YouTuber Official",
       handle: "@akelayoutuberofficial",
-      description: "Official YouTube channel for long-form explainers, detailed videos and documentary-style stories."
+      description: "Official YouTube Shorts channel for short explainers, quick ideas and creator updates."
     },
     instagram: {
       url: "https://www.instagram.com/akelayoutuber/",
