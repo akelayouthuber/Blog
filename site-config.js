@@ -2,9 +2,24 @@ window.AKELA_SITE_CONFIG = {
   brand: "Akela Daily",
   tagline: "Socho. Samjho. Aage Badho.",
   profiles: {
-    youtube: { url: "", displayName: "Akela Daily on YouTube", handle: "", description: "Long-form explainers, detailed videos and documentary-style stories." },
-    instagram: { url: "", displayName: "Akela Daily on Instagram", handle: "", description: "Reels, visual notes, behind-the-scenes and short updates." },
-    facebook: { url: "", displayName: "Akela Daily on Facebook", handle: "", description: "Community updates, discussions and shareable explainers." }
+    youtube: {
+      url: "https://www.youtube.com/@akelayoutuberofficial",
+      displayName: "Akela YouTuber Official",
+      handle: "@akelayoutuberofficial",
+      description: "Official YouTube channel for long-form explainers, detailed videos and documentary-style stories."
+    },
+    instagram: {
+      url: "https://www.instagram.com/akelayoutuber/",
+      displayName: "Akela YouTuber",
+      handle: "@akelayoutuber",
+      description: "Primary Instagram profile for reels, visual notes, behind-the-scenes and short updates."
+    },
+    facebook: {
+      url: "",
+      displayName: "Akela Daily on Facebook",
+      handle: "",
+      description: "Community updates, discussions and shareable explainers. Official profile URL is pending verification."
+    }
   },
   book: {
     title: "Book details to be announced",
