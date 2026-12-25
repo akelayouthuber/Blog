@@ -121,14 +121,14 @@ window.AKELA_CHANNEL_DATA = [
   {
     "id": "akelayoutubertech",
     "name": "Akela YouTuber Tech",
-    "handle": "@akelayoutubertech",
+    "handle": "@akelayoutuber",
     "eyebrow": "TECH & AI DESK",
     "topic": "Technology · AI · Digital tools",
     "platforms": [
       {
-        "name": "Instagram",
-        "url": "https://www.instagram.com/akelayoutubertech/",
-        "handle": "@akelayoutubertech"
+        "name": "YouTube",
+        "url": "https://www.youtube.com/@akelayoutuber",
+        "handle": "@akelayoutuber"
       }
     ],
     "description": "Technology, AI tools, mobile apps aur digital skills ko aam user ki zaroorat aur budget ke nazariye se samajhne ke liye.",
