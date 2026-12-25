@@ -1,0 +1,48 @@
+# Akela Daily
+
+**Tagline:** Socho. Samjho. Aage Badho.
+
+A Hindi-first editorial publication for curious readers across generations.
+
+## Website
+
+This repository contains the first static website release:
+- Responsive editorial homepage
+- Five editorial sections: Tech & AI, Bikes & Auto, Unsolved Files, Jugaad Lab, Money Matters
+- Category filters and sample story reader
+- Video-library placeholder
+- Mobile navigation and responsive layouts
+
+## Run locally
+
+Open `index.html` in a browser, or serve this folder with any static HTTP server.
+
+## Important launch status
+
+This is a frontend foundation, not a fully automated publishing platform yet.
+- Story cards in `app.js` are clearly labelled sample/editorial previews, not current news.
+- No CMS, database, publishing API, scheduled agent, newsletter provider, analytics, or hosting deployment is connected.
+- Video embeds and social profile links are placeholders until the owner supplies verified URLs.
+- Do not place API keys, tokens, passwords, or other secrets in this public repository.
+
+## Editorial standards
+
+- Link primary sources and show publication/update dates for reported claims.
+- Separate verified facts, attributed claims, analysis, and unresolved questions.
+- Do not invent sources, quotes, events, or media.
+- Protect victims and private individuals; do not publish unsupported accusations.
+- Finance content is general education, not individualized financial advice; date-check rates, rules, and product terms.
+- DIY content must not encourage unsafe work on gas, mains electricity, vehicle brakes, structural systems, or other hazardous equipment.
+
+## Next implementation milestones
+
+1. Confirm hosting target and connect this repository.
+2. Build a secure publishing API with authentication and server-side secrets.
+3. Add an editorial content schema, source records, drafts, and review status.
+4. Connect the Termux agent with offline queue, retry, duplicate detection, backups, audit log, and a kill switch.
+5. Add verified video/social URLs and optional newsletter integration.
+6. Add accessibility, performance, link, and content-quality checks before launch.
+
+## Separation
+
+Akela Daily is an independent project. It must not modify or merge with the separate Loan Story website.
