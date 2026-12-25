@@ -23,7 +23,7 @@ jobs:
           repository: akelayouthuber/akela-cloud-vault
           ref: main
           path: vault
-          token: \${{ secrets.VAULT_SYNC_TOKEN }}
+          token: ${{ secrets.VAULT_SYNC_TOKEN }}
           persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,12 +32,12 @@ jobs:
       - name: Sync only new, validated queue entries
         id: sync
         env:
-          ADSENSE_PUB_ID: \${{ vars.ADSENSE_PUB_ID }}
-          ADSENSE_SLOT_TOP: \${{ vars.ADSENSE_SLOT_TOP }}
-          ADSENSE_SLOT_ARTICLE: \${{ vars.ADSENSE_SLOT_ARTICLE }}
-          ADSENSE_SLOT_FINANCE: \${{ vars.ADSENSE_SLOT_FINANCE }}
-          ADSENSE_SLOT_FEED: \${{ vars.ADSENSE_SLOT_FEED }}
-          ADSENSE_AUTO_ADS_ENABLED: \${{ vars.ADSENSE_AUTO_ADS_ENABLED }}
+          ADSENSE_PUB_ID: ${{ vars.ADSENSE_PUB_ID }}
+          ADSENSE_SLOT_TOP: ${{ vars.ADSENSE_SLOT_TOP }}
+          ADSENSE_SLOT_ARTICLE: ${{ vars.ADSENSE_SLOT_ARTICLE }}
+          ADSENSE_SLOT_FINANCE: ${{ vars.ADSENSE_SLOT_FINANCE }}
+          ADSENSE_SLOT_FEED: ${{ vars.ADSENSE_SLOT_FEED }}
+          ADSENSE_AUTO_ADS_ENABLED: ${{ vars.ADSENSE_AUTO_ADS_ENABLED }}
         run: python tools/sync_vault_posts.py --queue vault/akela-patch-v41/blog_publish_queue.jsonl
       - name: Detect generated or configuration changes
         id: changes
@@ -58,13 +58,17 @@ jobs:
             git commit -m "autopost: publish new validated vault entries"
             git push origin HEAD:main
           fi
+      - name: Build clean Pages artifact
+        if: steps.changes.outputs.changed == 'true'
+        run: python tools/build_pages_dist.py
+
       - name: Deploy production to Cloudflare Pages
         if: steps.changes.outputs.changed == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: \${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=akela-daily --branch=main
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=akela-daily --branch=main
       - name: Report safe no-op
         if: steps.changes.outputs.changed != 'true'
         run: echo "No new valid posts. Existing Shorts archive and production site were not changed."
