@@ -99,3 +99,115 @@
 .channel-directory-card small{margin-top:7px;color:#8c948a;font:700 8px 'DM Sans',sans-serif}
 @media(max-width:850px){.channel-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.channel-directory-grid{grid-template-columns:1fr}.channel-directory-card{min-height:225px;padding:21px}}
+
+/* SUBJECT-SPECIFIC VISUAL IDENTITIES */
+.hub-topic-badge{display:inline-flex;padding:13px 15px;border:1px solid #ffffff33;background:#ffffff0d;color:#f3f5ed;font:800 8px 'DM Sans',sans-serif;letter-spacing:1.2px}
+.hub-hero-side{position:relative;overflow:hidden}
+.hub-hero-side:after{content:"";position:absolute;width:170px;height:170px;right:-65px;bottom:-105px;border:1px solid #ffffff2e;border-radius:50%;box-shadow:0 0 0 18px #ffffff08,0 0 0 36px #ffffff08}
+body[data-channel-id="akelayoutuber"] .hub-hero{background:linear-gradient(125deg,#17251f,#24392e 70%,#455536)}
+body[data-channel-id="akelayoutuber"] .hub-hero:before{border-color:#d7ed7855}
+body[data-channel-id="akelayoutuber"] .hub-hero h1 em,body[data-channel-id="akelayoutuber"] .hub-crumb a,body[data-channel-id="akelayoutuber"] .hub-eyebrow,body[data-channel-id="akelayoutuber"] .hub-section-number{color:#d7ed78}
+
+/* YouTube Shorts — dark studio / signal red */
+body[data-channel-id="akelayoutuberofficial"] .hub-hero{background:linear-gradient(125deg,#141414,#222 62%,#481d1d);border-bottom:5px solid #ed3833}
+body[data-channel-id="akelayoutuberofficial"] .hub-hero:before{border-color:#ed383355;box-shadow:0 0 0 45px #ed38330b,0 0 0 90px #ed383308}
+body[data-channel-id="akelayoutuberofficial"] .hub-crumb a,body[data-channel-id="akelayoutuberofficial"] .hub-eyebrow,body[data-channel-id="akelayoutuberofficial"] .hub-hero h1 em,body[data-channel-id="akelayoutuberofficial"] .hub-section-number{color:#ff5b55}
+body[data-channel-id="akelayoutuberofficial"] .hub-hero-side{background:#1c1c1c;border-color:#6b3432}
+body[data-channel-id="akelayoutuberofficial"] .hub-hero-side strong{color:#ff5b55}
+body[data-channel-id="akelayoutuberofficial"] .hub-thought-card{background:#ef3f39;color:white}
+body[data-channel-id="akelayoutuberofficial"] .hub-pillar-card span{color:#e23d38}
+body[data-channel-id="akelayoutuberofficial"] .hub-video-image{background:linear-gradient(135deg,#161616,#5b2421);color:#ff625b}
+body[data-channel-id="akelayoutuberofficial"] .hub-video-actions a{color:#b72e2a}
+body[data-channel-id="akelayoutuberofficial"] .hub-daily-card{border-top-color:#ef3f39}
+
+/* Technology — midnight / electric cyan */
+body[data-channel-id="akelayoutubertech"]{background:#eff5f8}
+body[data-channel-id="akelayoutubertech"] .hub-hero{background:linear-gradient(125deg,#071a2c,#0b2e49 65%,#06425b)}
+body[data-channel-id="akelayoutubertech"] .hub-hero:before{border-color:#27d5ff55;box-shadow:0 0 0 45px #27d5ff0c,0 0 0 90px #27d5ff08}
+body[data-channel-id="akelayoutubertech"] .hub-crumb a,body[data-channel-id="akelayoutubertech"] .hub-eyebrow,body[data-channel-id="akelayoutubertech"] .hub-hero h1 em,body[data-channel-id="akelayoutubertech"] .hub-section-number{color:#38d5f4}
+body[data-channel-id="akelayoutubertech"] .hub-hero-side{background:#09233a;border-color:#1d6a8c}
+body[data-channel-id="akelayoutubertech"] .hub-hero-side strong{color:#48dafa}
+body[data-channel-id="akelayoutubertech"] .hub-thought-card{background:#0d3755;color:#e9f8ff;border-left:5px solid #39d6f5}
+body[data-channel-id="akelayoutubertech"] .hub-thought-card small{color:#56ddf6}
+body[data-channel-id="akelayoutubertech"] .hub-pillar-card span{color:#047a9a}
+body[data-channel-id="akelayoutubertech"] .hub-video-image{background:linear-gradient(135deg,#08233a,#087c9e);color:#6be5ff}
+body[data-channel-id="akelayoutubertech"] .hub-video-actions a{color:#006d8c}
+body[data-channel-id="akelayoutubertech"] .hub-daily-section{background:#071a2c}
+body[data-channel-id="akelayoutubertech"] .hub-daily-section .hub-section-number,body[data-channel-id="akelayoutubertech"] .hub-daily-section .hub-section-head h2 em{color:#42d8f5}
+body[data-channel-id="akelayoutubertech"] .hub-daily-card{border-top-color:#38cce9}
+
+/* BhaiKeJugad — workshop / toolbench orange */
+body[data-channel-id="bhaikejugad"]{background:#f7f3e9}
+body[data-channel-id="bhaikejugad"] .hub-hero{background:linear-gradient(125deg,#202b25,#354337 60%,#71502e)}
+body[data-channel-id="bhaikejugad"] .hub-hero:before{border-color:#f2b35c55;box-shadow:0 0 0 45px #f2b35c0b,0 0 0 90px #f2b35c08}
+body[data-channel-id="bhaikejugad"] .hub-crumb a,body[data-channel-id="bhaikejugad"] .hub-eyebrow,body[data-channel-id="bhaikejugad"] .hub-hero h1 em,body[data-channel-id="bhaikejugad"] .hub-section-number{color:#f4bd69}
+body[data-channel-id="bhaikejugad"] .hub-hero-side{background:#2b372c;border-color:#916d3e}
+body[data-channel-id="bhaikejugad"] .hub-hero-side strong{color:#f4bd69}
+body[data-channel-id="bhaikejugad"] .hub-thought-card{background:#e9b15c;color:#263026}
+body[data-channel-id="bhaikejugad"] .hub-pillar-card span{color:#a76521}
+body[data-channel-id="bhaikejugad"] .hub-video-image{background:linear-gradient(135deg,#26352b,#8a5a2f);color:#ffe0a2}
+body[data-channel-id="bhaikejugad"] .hub-video-actions a{color:#875018}
+body[data-channel-id="bhaikejugad"] .hub-daily-section{background:#29362c}
+body[data-channel-id="bhaikejugad"] .hub-daily-section .hub-section-number,body[data-channel-id="bhaikejugad"] .hub-daily-section .hub-section-head h2 em{color:#f4bd69}
+body[data-channel-id="bhaikejugad"] .hub-daily-card{border-top-color:#e9b15c}
+
+/* BhaiKaHisab — banking / finance navy, emerald and gold */
+body[data-channel-id="bhaikahisab"]{background:#f1f6f3;color:#10283b}
+body[data-channel-id="bhaikahisab"] .hub-hero{background:linear-gradient(125deg,#071e38,#103c59 57%,#075d50)}
+body[data-channel-id="bhaikahisab"] .hub-hero:before{border-color:#e3c16a66;box-shadow:0 0 0 45px #e3c16a0b,0 0 0 90px #e3c16a08}
+body[data-channel-id="bhaikahisab"] .hub-crumb a,body[data-channel-id="bhaikahisab"] .hub-eyebrow,body[data-channel-id="bhaikahisab"] .hub-hero h1 em,body[data-channel-id="bhaikahisab"] .hub-section-number{color:#e7c66e}
+body[data-channel-id="bhaikahisab"] .hub-hero-side{background:#0b2c48;border-color:#2e746d}
+body[data-channel-id="bhaikahisab"] .hub-hero-side strong{color:#e7c66e}
+body[data-channel-id="bhaikahisab"] .hub-thought-card{background:#dceee6;color:#0a4137;border-left:5px solid #149b75}
+body[data-channel-id="bhaikahisab"] .hub-thought-card small{color:#13795e}
+body[data-channel-id="bhaikahisab"] .hub-pillar-card span{color:#128267}
+body[data-channel-id="bhaikahisab"] .hub-video-image{background:linear-gradient(135deg,#092944,#0f785d);color:#f2d886}
+body[data-channel-id="bhaikahisab"] .hub-video-actions a{color:#0d7658}
+body[data-channel-id="bhaikahisab"] .hub-daily-section{background:#071e38}
+body[data-channel-id="bhaikahisab"] .hub-daily-section .hub-section-number,body[data-channel-id="bhaikahisab"] .hub-daily-section .hub-section-head h2 em{color:#e7c66e}
+body[data-channel-id="bhaikahisab"] .hub-daily-card{border-top-color:#159b78}
+
+/* Unsolved Casemistry — evidence archive / amber file markers */
+body[data-channel-id="unsolvedcasemistry"]{background:#eff0f2}
+body[data-channel-id="unsolvedcasemistry"] .hub-hero{background:linear-gradient(125deg,#111923,#222b36 62%,#4b3130)}
+body[data-channel-id="unsolvedcasemistry"] .hub-hero:before{border-color:#e3b45b55;box-shadow:0 0 0 45px #e3b45b0b,0 0 0 90px #e3b45b08}
+body[data-channel-id="unsolvedcasemistry"] .hub-crumb a,body[data-channel-id="unsolvedcasemistry"] .hub-eyebrow,body[data-channel-id="unsolvedcasemistry"] .hub-hero h1 em,body[data-channel-id="unsolvedcasemistry"] .hub-section-number{color:#e3b45b}
+body[data-channel-id="unsolvedcasemistry"] .hub-hero-side{background:#1b2632;border-color:#78603b}
+body[data-channel-id="unsolvedcasemistry"] .hub-hero-side strong{color:#e3b45b}
+body[data-channel-id="unsolvedcasemistry"] .hub-thought-card{background:#202c38;color:#f5eee0;border-left:5px solid #c79243}
+body[data-channel-id="unsolvedcasemistry"] .hub-thought-card small{color:#e3b45b}
+body[data-channel-id="unsolvedcasemistry"] .hub-pillar-card span{color:#956629}
+body[data-channel-id="unsolvedcasemistry"] .hub-video-image{background:linear-gradient(135deg,#111923,#623d2d);color:#f0c46b}
+body[data-channel-id="unsolvedcasemistry"] .hub-video-actions a{color:#8a582d}
+body[data-channel-id="unsolvedcasemistry"] .hub-daily-section{background:#111923}
+body[data-channel-id="unsolvedcasemistry"] .hub-daily-section .hub-section-number,body[data-channel-id="unsolvedcasemistry"] .hub-daily-section .hub-section-head h2 em{color:#e3b45b}
+body[data-channel-id="unsolvedcasemistry"] .hub-daily-card{border-top-color:#c79243}
+
+/* Bikes & Auto — dark garage, road markings and performance red */
+body[data-channel-id="bikesauto"]{background:#f1f3f4}
+body[data-channel-id="bikesauto"] .hub-hero{background:linear-gradient(125deg,#111820,#252f39 55%,#5a2023);border-bottom:5px solid #e4443e}
+body[data-channel-id="bikesauto"] .hub-hero:before{border-color:#e4443e66;box-shadow:0 0 0 45px #e4443e0d,0 0 0 90px #e4443e08;border-radius:4px;transform:skewX(-18deg)}
+body[data-channel-id="bikesauto"] .hub-hero:after{border:12px double #ffffff1c;border-radius:50%;transform:rotate(-28deg)}
+body[data-channel-id="bikesauto"] .hub-crumb a,body[data-channel-id="bikesauto"] .hub-eyebrow,body[data-channel-id="bikesauto"] .hub-hero h1 em,body[data-channel-id="bikesauto"] .hub-section-number{color:#ff625b}
+body[data-channel-id="bikesauto"] .hub-hero-side{background:#1b242e;border-color:#8e3438}
+body[data-channel-id="bikesauto"] .hub-hero-side strong{color:#ff625b}
+body[data-channel-id="bikesauto"] .hub-thought-card{background:#202a34;color:#f5f5f1;border-left:5px solid #e4443e}
+body[data-channel-id="bikesauto"] .hub-thought-card small{color:#ff7770}
+body[data-channel-id="bikesauto"] .hub-pillar-card span{color:#c33237}
+body[data-channel-id="bikesauto"] .hub-video-image{background:linear-gradient(135deg,#111820,#6b2026);color:#ff746c}
+body[data-channel-id="bikesauto"] .hub-video-actions a{color:#af2d33}
+body[data-channel-id="bikesauto"] .hub-daily-section{background:#111820}
+body[data-channel-id="bikesauto"] .hub-daily-section .hub-section-number,body[data-channel-id="bikesauto"] .hub-daily-section .hub-section-head h2 em{color:#ff625b}
+body[data-channel-id="bikesauto"] .hub-daily-card{border-top-color:#e4443e}
+body[data-channel-id="bikesauto"] .hub-empty{border-color:#ba7779}
+
+/* Distinct platform account cards */
+body[data-channel-id="akelayoutuberofficial"] .hub-profile-button{border-left:3px solid #ed3833}
+body[data-channel-id="akelayoutubertech"] .hub-profile-button{border-left:3px solid #27b9d9}
+body[data-channel-id="bhaikejugad"] .hub-profile-button{border-left:3px solid #d88a36}
+body[data-channel-id="bhaikahisab"] .hub-profile-button{border-left:3px solid #149b75}
+body[data-channel-id="unsolvedcasemistry"] .hub-profile-button{border-left:3px solid #c79243}
+.channel-directory-card.topic-auto{background:linear-gradient(145deg,#111820,#26313c);color:#f4f4ef;border-color:#333f4b}
+.channel-directory-card.topic-auto p{color:#c1c8cd}
+.channel-directory-card.topic-auto h3{color:#fff}
+.channel-directory-card.topic-auto b,.channel-directory-card.topic-auto .directory-platform{color:#ff7b72}
