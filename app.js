@@ -1,42 +1,167 @@
 const stories = [
- {id:1,category:"Tech & AI",date:"EDITORIAL GUIDE",title:"AI ko samajhne ka simple tareeka: tool nahi, thinking partner",excerpt:"Artificial intelligence kya kar sakta hai, kahan galti kar sakta hai aur ise zimmedari se kaise use karein.",symbol:"✳",tone:"#dceca2",body:"AI ek powerful tool hai, lekin ise insaan ki jagah faisla karne wala authority nahi samajhna chahiye. Isse ideas, learning, drafts aur research ko organize karne mein madad mil sakti hai. Important facts ko reliable sources se verify karein, personal ya sensitive data share na karein, aur final decision apni samajh se lein. Yeh Akela Daily ka introductory editorial preview hai, current product news nahi."},
- {id:2,category:"Bikes & Auto",date:"BUYER BASICS",title:"Bike kharidne se pehle mileage ke alawa kya dekhein?",excerpt:"Comfort, service network, braking, parts aur real ownership cost ko compare karne ki checklist.",symbol:"◉",tone:"#f3c19f",body:"Bike choose karte waqt sirf claimed mileage par decision na lein. Apni daily distance, road condition, riding posture, seat comfort, braking performance, tyre cost, service centre ki availability aur insurance ko bhi compare karein. Test ride karein aur official specifications ke saath local on-road price verify karein. Yeh general buyer checklist hai; kisi specific model ka current review nahi."},
- {id:3,category:"Unsolved Files",date:"RESEARCH STANDARDS",title:"Ek unsolved case ko responsibly kaise padha jaaye?",excerpt:"Verified facts, attributed claims aur unanswered questions ko alag rakhne ka framework.",symbol:"⌕",tone:"#c0d7e1",body:"Kisi unresolved case mein confirmed record, official statement, court document, media report aur online speculation alag cheezein hain. Responsible reporting mein har claim ka source aur date diya jata hai; kisi private person ko bina credible evidence suspect nahi bataya jata. Victims aur families ki dignity aur privacy ka dhyan rakha jata hai. Yeh editorial standards ka preview hai, kisi real case par allegation nahi."},
- {id:4,category:"Jugaad Lab",date:"PRACTICAL THINKING",title:"Ghar ke chhote problem solve karne ka safe method",excerpt:"Problem ko define karein, low-risk test karein aur repair ki limit pehchanein.",symbol:"✣",tone:"#e8c5c0",body:"Pehle problem ko clearly identify karein, phir user manual aur manufacturer guidance check karein. Low-risk fixes ko chhote test ke saath try karein. Gas, mains electricity, vehicle brakes, structural damage ya high-voltage equipment par DIY experiment na karein; qualified professional ko bulayein. Safety shortcut se zyada important hai."},
- {id:5,category:"Money Matters",date:"MONEY BASICS",title:"Monthly budget ko control karne ka practical framework",excerpt:"Income, fixed bills, flexible spending, emergency savings aur debt ko ek jagah track karein.",symbol:"₹",tone:"#e9e2c9",body:"Budget ki shuruaat actual take-home income aur pichhle mahine ke expenses likhne se karein. Rent, EMI aur utilities jaise fixed costs ko flexible spending se alag rakhein. Emergency savings ko realistic amount se shuru karein aur high-cost debt ki terms samjhein. Financial products ke rates, fees aur tax rules badal sakte hain; decision se pehle current official documents padhein. Yeh general education hai, personal investment advice nahi."},
- {id:6,category:"Tech & AI",date:"DIGITAL LITERACY",title:"Online information sach hai ya nahi — 5 checks",excerpt:"Source, date, evidence, independent confirmation aur original context verify karna seekhein.",symbol:"◎",tone:"#dceca2",body:"Kisi viral claim ko share karne se pehle original source dekhein, publication date check karein, image/video ka context verify karein, independent credible sources se compare karein aur headline ke bajay full report padhein. Screenshot akela proof nahi hota. Agar evidence unclear ho to claim ko fact ki tarah forward na karein."}
+  {
+    id: 1, category: "Tech & AI", label: "EDITORIAL GUIDE", date: "INTRODUCTORY PERSPECTIVE", minutes: "4 MIN READ",
+    title: "AI ko samajhna zaroori hai. Usse darna ya poojna nahi.",
+    excerpt: "Artificial intelligence ko ek practical tool ki tarah samjhein — uski power, limits aur responsible use ke saath.",
+    symbol: "✳", tone: "#d8ed78",
+    body: "Artificial intelligence aaj writing, research, planning aur problem-solving jaise kaamon mein madad kar sakta hai. Lekin AI ko na insaan ka replacement samajhna chahiye aur na hi har jawab ko sach maan lena chahiye. Iske answers galat, adhure ya outdated ho sakte hain. Important claims ko reliable primary sources se verify karein, sensitive personal information share na karein, aur final decisions apni samajh se lein. AI tab sabse useful hota hai jab aap usse sawal poochhna, uske jawab ko test karna aur apni judgement lagana jaante hain."
+  },
+  {
+    id: 2, category: "Bikes & Auto", label: "BUYER BASICS", date: "PRACTICAL CHECKLIST", minutes: "5 MIN READ",
+    title: "Bike choose karte waqt mileage se aage bhi dekhein.",
+    excerpt: "Comfort, service network, braking, parts aur ownership cost — ek sensible buying checklist.",
+    symbol: "◉", tone: "#efa47f",
+    body: "Bike kharidte waqt claimed mileage akela decision factor nahi hona chahiye. Apni daily distance, road condition, riding posture, seat comfort, braking performance, tyre replacement cost, service-centre availability aur insurance premium ko bhi compare karein. Test ride karein, official specifications padhein aur apne shehar ka on-road price check karein. Online reviews ko starting point samjhein, final proof nahi. Yeh general buyer checklist hai; kisi specific model ka current review ya recommendation nahi."
+  },
+  {
+    id: 3, category: "Unsolved Files", label: "RESEARCH STANDARDS", date: "HOW TO INVESTIGATE", minutes: "6 MIN READ",
+    title: "Unsolved cases ko facts ke saath kaise padhein?",
+    excerpt: "Verified facts, attributed claims aur unanswered questions ko alag rakhne ka responsible framework.",
+    symbol: "⌕", tone: "#b7d0de",
+    body: "Kisi unresolved case mein confirmed record, official statement, court document, credible reporting aur online speculation alag-alag cheezein hain. Responsible investigation mein har important claim ka source aur date diya jata hai. Jahan information confirm na ho, wahan uncertainty ko clearly bataya jata hai. Kisi private person ko bina credible evidence suspect nahi batana chahiye. Victims aur families ki dignity, privacy aur safety hamesha priority honi chahiye. Yeh reporting standards ka introduction hai, kisi real case par allegation nahi."
+  },
+  {
+    id: 4, category: "Jugaad Lab", label: "PRACTICAL THINKING", date: "SAFE PROBLEM-SOLVING", minutes: "3 MIN READ",
+    title: "Ghar ke chhote problems solve karne ka safe method.",
+    excerpt: "Problem ko define karein, low-risk test karein aur professional repair ki limit pehchanein.",
+    symbol: "✣", tone: "#e5b7b0",
+    body: "Kisi chhoti problem ko solve karne se pehle uska exact symptom note karein. User manual aur manufacturer guidance check karein. Low-risk fix ko chhote test ke saath try karein aur result observe karein. Gas, mains electricity, vehicle brakes, structural damage ya high-voltage equipment par DIY experiment na karein. Aise cases mein qualified professional ko bulana hi sahi choice hai. Jugaad ka matlab unsafe shortcut nahi — thoughtful, practical solution hai."
+  },
+  {
+    id: 5, category: "Money Matters", label: "MONEY BASICS", date: "PERSONAL FINANCE 101", minutes: "5 MIN READ",
+    title: "Budget banana restriction nahi, clarity hai.",
+    excerpt: "Income, fixed bills, flexible spending, savings aur debt ko ek simple system mein track karein.",
+    symbol: "₹", tone: "#e8e3d3",
+    body: "Budget ki shuruaat actual take-home income aur pichhle mahine ke expenses likhne se karein. Rent, EMI aur utilities jaise fixed costs ko flexible spending se alag rakhein. Emergency savings ke liye realistic amount choose karein aur loans ki interest rate, fees aur repayment terms ko samjhein. Financial products ke rates, charges aur tax rules badal sakte hain; decision se pehle current official documents padhein. Yeh general financial education hai, individual investment ya loan advice nahi."
+  },
+  {
+    id: 6, category: "Tech & AI", label: "DIGITAL LITERACY", date: "THINK BEFORE YOU SHARE", minutes: "4 MIN READ",
+    title: "Online information sach hai ya nahi — paanch checks.",
+    excerpt: "Source, date, evidence, independent confirmation aur original context ko verify karna seekhein.",
+    symbol: "◎", tone: "#d8ed78",
+    body: "Kisi viral claim ko share karne se pehle original source dekhein. Publication date aur event date mein farq samjhein. Image ya video ka original context check karein. Independent credible sources se cross-check karein aur headline ke bajay poori report padhein. Screenshot akela proof nahi hota. Agar evidence unclear ho, to claim ko fact ki tarah forward na karein. Thoda rukkar verify karna misinformation ko rokne ka simple tareeka hai."
+  }
 ];
-const grid=document.getElementById("storyGrid");
-const dialog=document.getElementById("articleDialog");
-const dialogContent=document.getElementById("dialogContent");
-function render(filter="all"){
- const shown=filter==="all"?stories:stories.filter(s=>s.category===filter);
- grid.innerHTML=shown.map(s=>`<article class="story-card" tabindex="0" role="button" data-id="${s.id}" aria-label="Read ${s.title}"><div class="story-art" style="background:${s.tone}" data-symbol="${s.symbol}"><span>${s.category.toUpperCase()}</span><span>AK / 0${s.id}</span></div><div class="story-body"><div class="story-meta">${s.date} · 4 MIN READ</div><h3>${s.title}</h3><p>${s.excerpt}</p><span class="read-more">READ THE STORY ↗</span></div></article>`).join("");
- grid.querySelectorAll(".story-card").forEach(card=>{
-  const open=()=>showStory(Number(card.dataset.id));
-  card.addEventListener("click",open);
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
- });
+
+const grid = document.getElementById("storyGrid");
+const dialog = document.getElementById("articleDialog");
+const dialogContent = document.getElementById("dialogContent");
+const searchInput = document.getElementById("storySearch");
+const filterButtons = [...document.querySelectorAll(".filter")];
+let activeFilter = "all";
+let searchTerm = "";
+
+function setFilter(filter) {
+  activeFilter = filter;
+  filterButtons.forEach((button) => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  renderStories();
 }
-function showStory(id){
- const s=stories.find(x=>x.id===id);if(!s)return;
- dialogContent.innerHTML=`<div class="eyebrow">${s.category.toUpperCase()} / ${s.date}</div><h2>${s.title}</h2><p>${s.body}</p><p><strong>Editorial note:</strong> Yeh launch-stage sample content hai. Isse verified breaking news ya independently fact-checked report na samjhein.</p>`;
- dialog.showModal();
+
+function renderStories() {
+  const normalized = searchTerm.trim().toLocaleLowerCase();
+  const visible = stories.filter((story) => {
+    const matchesCategory = activeFilter === "all" || story.category === activeFilter;
+    const searchable = [story.title, story.excerpt, story.category, story.label].join(" ").toLocaleLowerCase();
+    return matchesCategory && (!normalized || searchable.includes(normalized));
+  });
+
+  if (!visible.length) {
+    grid.innerHTML = '<div class="no-results">Is search mein koi story nahi mili. Dusra keyword try karein.</div>';
+    return;
+  }
+
+  grid.innerHTML = visible.map((story) => `
+    <article class="story-card" tabindex="0" role="button" data-card-story="${story.id}" aria-label="Read: ${story.title}">
+      <div class="story-art" style="background:${story.tone}">
+        <span class="story-art-symbol" aria-hidden="true">${story.symbol}</span>
+        <span>${story.category.toUpperCase()}</span>
+        <span>AK / 0${story.id}</span>
+      </div>
+      <div class="story-body">
+        <div class="story-meta-small">${story.label} &nbsp;·&nbsp; ${story.minutes}</div>
+        <h3>${story.title}</h3>
+        <p>${story.excerpt}</p>
+        <button class="story-link" type="button" data-story="${story.id}">Read the story <span>↗</span></button>
+      </div>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll("[data-card-story]").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return;
+      showStory(Number(card.dataset.cardStory));
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.target !== card) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        showStory(Number(card.dataset.cardStory));
+      }
+    });
+  });
+  grid.querySelectorAll("[data-story]").forEach((button) => {
+    button.addEventListener("click", () => showStory(Number(button.dataset.story)));
+  });
 }
-document.getElementById("filters").addEventListener("click",e=>{
- const btn=e.target.closest("[data-filter]");if(!btn)return;
- document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===btn));
- render(btn.dataset.filter);
+
+function showStory(id) {
+  const story = stories.find((item) => item.id === id);
+  if (!story) return;
+  dialogContent.innerHTML = `
+    <div class="story-meta"><span class="meta-category">${story.category.toUpperCase()}</span><span>•</span><span>${story.label}</span></div>
+    <h2>${story.title}</h2>
+    <p><strong>${story.excerpt}</strong></p>
+    <p>${story.body}</p>
+    <div class="dialog-note">EDITORIAL PREVIEW · Yeh launch-stage sample content hai. Isse verified breaking news ya independently fact-checked report na samjhein.</div>
+  `;
+  if (!dialog.open) dialog.showModal();
+}
+
+document.getElementById("filters").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-filter]");
+  if (button) setFilter(button.dataset.filter);
 });
-document.querySelectorAll("[data-jump]").forEach(link=>link.addEventListener("click",()=>{
- const filter=link.dataset.jump;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));render(filter);
-}));
-document.getElementById("dialogClose").addEventListener("click",()=>dialog.close());
-dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
-const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
-toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
-const now=new Date();
-document.getElementById("today").textContent=now.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase();
-document.getElementById("year").textContent=now.getFullYear();
-render();
+
+searchInput.addEventListener("input", () => {
+  searchTerm = searchInput.value;
+  renderStories();
+});
+
+document.querySelectorAll("[data-jump]").forEach((link) => {
+  link.addEventListener("click", () => setFilter(link.dataset.jump));
+});
+
+document.querySelectorAll("[data-story]").forEach((button) => {
+  button.addEventListener("click", () => showStory(Number(button.dataset.story)));
+});
+
+document.getElementById("dialogClose").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+});
+mainNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  });
+});
+
+const now = new Date();
+document.getElementById("today").textContent = now.toLocaleDateString("en-IN", {
+  weekday: "short", day: "2-digit", month: "short", year: "numeric"
+}).toUpperCase();
+document.getElementById("year").textContent = String(now.getFullYear());
+renderStories();
