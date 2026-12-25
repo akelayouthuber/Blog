@@ -400,3 +400,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #b65e
 .social-config-link.is-pending{color:#91a092;pointer-events:none}
 @media(max-width:760px){.creator-section{padding-top:70px;padding-bottom:70px}.channel-preview-grid{grid-template-columns:1fr 1fr}.channel-preview:last-child{grid-column:1/-1}.creator-video-grid{grid-template-columns:1fr}.book-promo{padding-top:70px;padding-bottom:70px;grid-template-columns:.7fr 1fr;gap:30px}.book-art{min-height:260px}.book-art>b{font-size:28px}.founder-note-inner{grid-template-columns:1fr;gap:12px}.founder-note-inner p{font-size:16px}}
 @media(max-width:520px){.channel-preview-grid{grid-template-columns:1fr}.channel-preview:last-child{grid-column:auto}.channel-preview{min-height:205px}.creator-video-section{padding:65px 0}.book-promo{grid-template-columns:1fr;gap:35px}.book-art{justify-self:start;min-height:270px;max-width:210px}.book-promo-copy h2{font-size:40px}.founder-note-inner p{font-size:15px}}
+
+
+/* Home page linked-video cards */
+.creator-video-empty.has-video{gap:8px;padding:18px}
+.home-video-thumb{width:100%;height:105px;object-fit:cover;max-width:310px}
+.home-video-link{margin-top:6px;font-size:9px;font-weight:800;color:#34483b}
