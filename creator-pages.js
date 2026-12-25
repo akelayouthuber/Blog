@@ -74,5 +74,5 @@
     nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
   }
   document.querySelectorAll("[data-year]").forEach(node=>{node.textContent=String(new Date().getFullYear());});
-  setupSharedLinks();renderVideoLists();renderVideoPost();renderBook();setupNavigation();
+  setupSharedLinks();renderVideoLists();renderVideoPost();renderBook();if(!window.__AKELA_HOME_APP_READY)setupNavigation();
 })();
