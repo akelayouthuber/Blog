@@ -31,18 +31,18 @@
     const slug=encodeURIComponent(video.slug||""), thumbnail=safeHttpUrl(video.thumbnailUrl);
     const thumb=thumbnail?'<img src="'+escapeHtml(thumbnail)+'" alt="" loading="lazy">':'<span class="video-post-play">▶</span>';
     return '<article class="video-post-card"><div class="video-post-thumb">'+thumb+'</div><div class="video-post-content">'+
-      '<div class="video-post-meta">'+escapeHtml(rankLabel||video.category||"AKELA DAILY VIDEO")+'</div>'+
-      '<h3>'+escapeHtml(video.title||"Untitled video")+'</h3><p>'+escapeHtml(video.summary||"Full video story and context.")+'</p>'+
+      '<div class="video-post-meta">'+escapeHtml(rankLabel||video.category||"AKELA DAILY SHORT")+'</div>'+
+      '<h3>'+escapeHtml(video.title||"Untitled video")+'</h3><p>'+escapeHtml(video.summary||"Original Short description and metadata.")+'</p>'+
       '<div class="video-post-stats"><span>'+escapeHtml(formatDate(video.publishedAt))+'</span><span>'+escapeHtml(formatViews(video.views))+'</span><span>'+escapeHtml(video.duration||"Duration not supplied")+'</span></div>'+
-      '<a href="watch.html?slug='+slug+'">Read the full video story ↗</a></div></article>';
+      '<a href="watch.html?slug='+slug+'">Open this Short post ↗</a></div></article>';
   }
   function renderVideoLists() {
     const ordered=[...videos].filter(v=>v&&v.slug&&v.title).sort((a,b)=>new Date(b.publishedAt||0)-new Date(a.publishedAt||0));
     const ranked=[...ordered].filter(v=>Number(v.views)>0).sort((a,b)=>Number(b.views)-Number(a.views));
     const latestNode=document.getElementById("latestVideos"), topNode=document.getElementById("topVideos"), archiveNode=document.getElementById("allVideos");
-    if(latestNode)latestNode.innerHTML=ordered.length?ordered.slice(0,6).map((v,i)=>videoCard(v,"LATEST / 0"+(i+1))).join(""):'<div class="video-empty-state">No verified video posts are published yet. Add a video record to creator-content.js to show it here.</div>';
-    if(topNode)topNode.innerHTML=ranked.length?ranked.slice(0,6).map((v,i)=>videoCard(v,"MOST VIEWED / 0"+(i+1))).join(""):'<div class="video-empty-state">Verified view counts are not available yet. The ranking will appear when real platform counts are added.</div>';
-    if(archiveNode)archiveNode.innerHTML=ordered.length?ordered.map((v,i)=>videoCard(v,"ARCHIVE / "+String(i+1).padStart(3,"0"))).join(""):'<div class="video-empty-state">The complete archive will appear after public video metadata is imported from the channel.</div>';
+    if(latestNode)latestNode.innerHTML=ordered.length?ordered.slice(0,6).map((v,i)=>videoCard(v,"LATEST / 0"+(i+1))).join(""):'<div class="video-empty-state">No verified Shorts posts are published yet. Import the channel Shorts metadata to show it here.</div>';
+    if(topNode)topNode.innerHTML=ranked.length?ranked.slice(0,6).map((v,i)=>videoCard(v,"MOST VIEWED / 0"+(i+1))).join(""):'<div class="video-empty-state">Verified Short view counts are not available yet. The ranking will appear when real platform counts are imported.</div>';
+    if(archiveNode)archiveNode.innerHTML=ordered.length?ordered.map((v,i)=>videoCard(v,"ARCHIVE / "+String(i+1).padStart(3,"0"))).join(""):'<div class="video-empty-state">The complete Shorts archive will appear after public Shorts metadata is imported from the channel.</div>';
   }
   function renderVideoPost() {
     const header=document.getElementById("videoPostHeader"), body=document.getElementById("videoPostBody");
@@ -50,7 +50,7 @@
     const slug=new URLSearchParams(window.location.search).get("slug")||"", video=videos.find(v=>v.slug===slug);
     if(!video)return;
     const url=safeHttpUrl(video.videoUrl), match=url&&url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-    const player=match?'<div class="video-player-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+match[1]+'" title="'+escapeHtml(video.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<div class="video-player-frame"><div class="video-player-placeholder">Open the original video on its verified platform.</div></div>';
+    const player=match?'<div class="video-player-frame video-short-player"><iframe src="https://www.youtube-nocookie.com/embed/'+match[1]+'" title="'+escapeHtml(video.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<div class="video-player-frame"><div class="video-player-placeholder">Open the original video on its verified platform.</div></div>';
     const original=url?'<a class="original-video-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Watch on the original platform ↗</a>':'<span class="creator-data-note">Original video URL not supplied yet.</span>';
     header.innerHTML='<span class="platform-label">AKELA DAILY / '+escapeHtml(video.category||"VIDEO STORY")+'</span><h1>'+escapeHtml(video.title)+'</h1><p>'+escapeHtml(video.summary||"")+'</p>';
     const paragraphs=Array.isArray(video.article)?video.article:[], points=Array.isArray(video.keyPoints)?video.keyPoints:[], sources=Array.isArray(video.sources)?video.sources:[], tags=Array.isArray(video.tags)?video.tags:[];
@@ -59,9 +59,9 @@
     const tagsHtml=tags.length?'<h2>Video tags</h2><ul class="video-keypoints">'+tags.map(p=>'<li>'+escapeHtml(p)+'</li>').join("")+'</ul>':"";
     const likesHtml=video.likes!==null&&video.likes!==undefined?'<span>'+escapeHtml(new Intl.NumberFormat("en-IN").format(Number(video.likes)))+' likes</span>':"";
     const sourcesHtml=sources.length?'<h2>Sources & useful links</h2><div class="video-source-list">'+sources.map(s=>{const u=safeHttpUrl(s.url);return u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.label||u)+' ↗</a>':"";}).join("")+'</div>':"";
-    const articleHeading=video.descriptionSource==="youtube"?"Original YouTube description":"Story behind the video";
-    const emptyDescription=video.descriptionSource==="youtube"?"No public video description was available in the channel metadata.":"Full article details will be added after the video and its source material are verified.";
-    body.innerHTML=player+original+'<div class="video-article-meta"><span>'+escapeHtml(formatDate(video.publishedAt))+'</span><span>'+escapeHtml(formatViews(video.views))+'</span><span>'+escapeHtml(video.duration||"Duration not supplied")+'</span><span>'+escapeHtml(video.platform||"Platform not supplied")+'</span><span>'+escapeHtml(video.channel||"")+'</span>'+likesHtml+'</div><h2>'+articleHeading+'</h2>'+(pHtml||'<p>'+emptyDescription+'</p>')+pointsHtml+tagsHtml+sourcesHtml+'<div class="dialog-note">Archive record: metadata and original description are sourced from the public YouTube listing. View and like counts can change over time.</div>';
+    const articleHeading=(video.descriptionSource==="youtube-shorts"||video.descriptionSource==="youtube")?"Original YouTube Shorts description":"Story behind the Short";
+    const emptyDescription=video.descriptionSource==="youtube"?"No public Short description was available in the channel metadata.":"Full article details will be added after the video and its source material are verified.";
+    body.innerHTML=player+original+'<div class="video-article-meta"><span>'+escapeHtml(formatDate(video.publishedAt))+'</span><span>'+escapeHtml(formatViews(video.views))+'</span><span>'+escapeHtml(video.duration||"Duration not supplied")+'</span><span>'+escapeHtml(video.platform||"Platform not supplied")+'</span><span>'+escapeHtml(video.channel||"")+'</span>'+likesHtml+'</div><h2>'+articleHeading+'</h2>'+(pHtml||'<p>'+emptyDescription+'</p>')+pointsHtml+tagsHtml+sourcesHtml+'<div class="dialog-note">Archive record: metadata and original description are sourced from the public YouTube Shorts listing. View and like counts can change over time.</div>';
     document.title=video.title+" | Akela Daily";
   }
   function renderBook() {
