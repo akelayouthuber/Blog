@@ -132,6 +132,14 @@ def main():
         merged = existing + added
         merged.sort(key=lambda p: (str(p.get("date", "")), str(p.get("bundle_id", ""))), reverse=True)
         posts_file.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        sitemap_path = ROOT / "sitemap.xml"
+        if sitemap_path.exists():
+            sitemap = sitemap_path.read_text("utf-8")
+            for post in added:
+                loc = "<url><loc>" + html.escape(post["url"]) + "</loc></url>"
+                if post["url"] not in sitemap:
+                    sitemap = sitemap.replace("</urlset>", "  " + loc + "\\n</urlset>")
+            sitemap_path.write_text(sitemap, encoding="utf-8")
     pub = os.getenv("ADSENSE_PUB_ID", "").strip()
     if pub and not re.fullmatch(r"pub-\d{16}", pub): raise SystemExit("ADSENSE_PUB_ID must look like pub- followed by 16 digits")
     slots = {k: os.getenv(v, "").strip() for k, v in {
