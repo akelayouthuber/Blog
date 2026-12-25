@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export public YouTube channel video metadata for the Akela Daily video archive.
+"""Export public YouTube Shorts metadata for the Akela Daily Shorts archive.
 
 Metadata only: this script uses yt-dlp with --skip-download and never downloads
 video/audio files. It does not use cookies, account credentials or private APIs.
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-CHANNEL_URL = "https://www.youtube.com/@akelayoutuberofficial/videos"
+CHANNEL_URL = "https://www.youtube.com/@akelayoutuberofficial/shorts"
 
 
 def first_thumbnail(info: dict[str, Any]) -> str:
@@ -72,9 +72,7 @@ def to_video(info: dict[str, Any]) -> dict[str, Any] | None:
     if not video_id or not title:
         return None
 
-    url = str(info.get("webpage_url") or "").strip()
-    if not url:
-        url = f"https://www.youtube.com/watch?v={video_id}"
+    url = f"https://www.youtube.com/shorts/{video_id}"
 
     # The ID suffix makes each slug unique, including Hindi-only titles.
     prefix = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:48]
@@ -83,7 +81,7 @@ def to_video(info: dict[str, Any]) -> dict[str, Any] | None:
     description = str(info.get("description") or "").strip()
     paragraphs = description_paragraphs(description)
     summary = paragraphs[0][:360] if paragraphs else (
-        "Original public YouTube upload. Open the video to watch it on the channel."
+        "Original public YouTube Short. Open it on the channel to watch."
     )
     categories = info.get("categories") or []
     category = str(categories[0]) if categories else "YouTube archive"
@@ -93,7 +91,8 @@ def to_video(info: dict[str, Any]) -> dict[str, Any] | None:
     return {
         "slug": slug,
         "title": title,
-        "platform": "youtube",
+        "platform": "youtube-shorts",
+        "isShort": True,
         "channel": str(info.get("channel") or info.get("uploader") or "Akela YouTuber Official"),
         "videoUrl": url,
         "publishedAt": published_date(info),
@@ -104,7 +103,7 @@ def to_video(info: dict[str, Any]) -> dict[str, Any] | None:
         "tags": [str(tag) for tag in (info.get("tags") or [])[:30]],
         "thumbnailUrl": first_thumbnail(info),
         "summary": summary,
-        "descriptionSource": "youtube",
+        "descriptionSource": "youtube-shorts",
         "article": paragraphs,
         "keyPoints": [],
         "sources": [{"label": "Original video on YouTube", "url": url}],
@@ -120,17 +119,17 @@ def main() -> int:
 
     shared_download = Path.home() / "storage" / "shared" / "Download"
     output_dir = (
-        shared_download / "AkelaDailyYouTubeArchive"
+        shared_download / "AkelaDailyYouTubeShortsArchive"
         if shared_download.exists()
-        else Path.home() / "AkelaDailyYouTubeArchive"
+        else Path.home() / "AkelaDailyYouTubeShortsArchive"
     )
     output_dir.mkdir(parents=True, exist_ok=True)
 
     output_file = output_dir / "creator-content.js"
-    raw_file = output_dir / "youtube-metadata.ndjson"
-    error_file = output_dir / "yt-dlp-errors.log"
+    raw_file = output_dir / "youtube-shorts-metadata.ndjson"
+    error_file = output_dir / "yt-dlp-shorts-errors.log"
     backup_file = output_dir / (
-        "creator-content.backup-" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".js"
+        "creator-content.shorts-backup-" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".js"
     )
     if output_file.exists():
         shutil.copy2(output_file, backup_file)
@@ -152,7 +151,7 @@ def main() -> int:
     raw_count = 0
     print("SOURCE:", CHANNEL_URL)
     print("MODE: metadata only; no video/audio download")
-    print("Starting full public uploads archive scan...")
+    print("Starting public Shorts-tab metadata scan...")
 
     try:
         with raw_file.open("w", encoding="utf-8") as raw_out, error_file.open(
@@ -178,6 +177,9 @@ def main() -> int:
                     continue
                 raw_out.write(json.dumps(info, ensure_ascii=False) + "\n")
                 raw_count += 1
+                duration_seconds = info.get("duration")
+                if isinstance(duration_seconds, (int, float)) and duration_seconds > 180:
+                    continue  # Exclude anything outside the Shorts duration limit.
                 video = to_video(info)
                 if video:
                     videos_by_id[str(info.get("id"))] = video
@@ -193,7 +195,7 @@ def main() -> int:
 
     videos = list(videos_by_id.values())
     if not videos:
-        print("ERROR: No public video metadata was extracted.")
+        print("ERROR: No public Shorts metadata was extracted.")
         print(f"Check log: {error_file}")
         return return_code or 1
 
@@ -208,15 +210,15 @@ def main() -> int:
     with_dates = sum(1 for item in videos if item.get("publishedAt"))
     with_descriptions = sum(1 for item in videos if item.get("article"))
     print("\nEXPORT_COMPLETE")
-    print("VIDEO_RECORDS:", len(videos))
-    print("RAW_METADATA_RECORDS:", raw_count)
+    print("SHORT_RECORDS:", len(videos))
+    print("RAW_SHORT_METADATA_RECORDS:", raw_count)
     print("WITH_VIEW_COUNTS:", with_views)
     print("WITH_UPLOAD_DATES:", with_dates)
     print("WITH_DESCRIPTIONS:", with_descriptions)
     print("CREATOR_CONTENT_FILE:", output_file)
     print("RAW_METADATA_FILE:", raw_file)
     print("ERROR_LOG:", error_file)
-    print("\nUpload creator-content.js here so it can be merged into the Akela Daily site.")
+    print("\nUpload creator-content.js here so it can be merged into the Akela Daily Shorts archive.")
     if return_code:
         print("NOTE: yt-dlp reported some extraction errors; successful public records were still exported.")
     return 0
