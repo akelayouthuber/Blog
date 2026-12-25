@@ -33,6 +33,7 @@ jobs:
         id: sync
         env:
           ADSENSE_PUB_ID: ${{ vars.ADSENSE_PUB_ID }}
+          ADMOB_PUB_ID: ${{ vars.ADMOB_PUB_ID }}
           ADSENSE_SLOT_TOP: ${{ vars.ADSENSE_SLOT_TOP }}
           ADSENSE_SLOT_ARTICLE: ${{ vars.ADSENSE_SLOT_ARTICLE }}
           ADSENSE_SLOT_FINANCE: ${{ vars.ADSENSE_SLOT_FINANCE }}
