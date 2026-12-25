@@ -69,3 +69,11 @@ The homepage reserves clearly labelled responsive ad inventory. These are placeh
 
 ## Owner-managed profile and content configuration
 Edit `site-config.js` to add the verified YouTube, Instagram and Facebook profile URLs and the actual book order URL. Add each real video to `creator-content.js` with its video URL, title, published date, views, thumbnail, article details and sources. Empty/unknown links remain disabled rather than pointing visitors to guessed accounts or stores.
+
+
+## Current verified integration boundaries (25 Dec 2026)
+- The Akela Daily frontend files and page templates are in this repository's `main` branch.
+- Cloudflare D1 database `akela-daily-blog-data` exists with `posts`, `site_settings`, and `videos` tables. At the last inspection it had no published posts or video records; only basic site settings were present.
+- The deployed Worker named `akela-daily-blog` currently returns a small placeholder response. It is not yet the publishing API or the central control dashboard.
+- The existing Akela Central Manager has a scheduled Worker, but this website's content queue and Loan Story banking-news queue have not been connected to it.
+- Public publishing must use the owner's required preview/approval workflow. The site pages and ad inventory are not proof of live deployment, ad-network approval, or revenue.
