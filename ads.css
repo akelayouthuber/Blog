@@ -10,3 +10,6 @@
 .ad-feed-card{grid-column:1/-1;list-style:none}
 @media(max-width:600px){.ad-slot[data-ad-enabled="true"]{min-height:100px;margin:18px 0;padding:6px}.ad-slot[data-ad-enabled="true"] ins.adsbygoogle{min-height:90px}.ad-slot[data-ad-enabled="true"][data-ad-placement="article"],.ad-slot[data-ad-enabled="true"][data-ad-placement="finance"]{min-height:250px}}
 @media(prefers-reduced-motion:reduce){.ad-slot{transition:none}}
+
+/* Google-controlled Auto ads anchor respects device safe areas; Google supplies its close control. */
+body.akela-auto-ads-enabled{padding-bottom:env(safe-area-inset-bottom,0px)}
