@@ -1,95 +1,20 @@
-(function () {
-  "use strict";
-  const channels = Array.isArray(window.AKELA_CHANNEL_DATA) ? window.AKELA_CHANNEL_DATA : [];
-  const content = window.AKELA_CREATOR_CONTENT || { videos: [] };
-  const videos = Array.isArray(content.videos) ? content.videos : [];
-  const pageId = document.body.dataset.channelId || "";
-  const channel = channels.find((item) => item.id === pageId);
-  const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const safeUrl = (value) => { try { const url = new URL(String(value || "")); return ["https:","http:"].includes(url.protocol) ? url.href : ""; } catch (_) { return ""; } };
-  const dateText = (value) => { const d = new Date(value); return value && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "Date not supplied"; };
-  const countText = (value) => { if (value === null || value === undefined || value === "") return "Not supplied"; const n = Number(value); return Number.isFinite(n) && n >= 0 ? new Intl.NumberFormat("en-IN",{notation:n>=100000?"compact":"standard",maximumFractionDigits:1}).format(n) : "Not supplied"; };
-  const byNewest = (a,b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
-  const channelVideos = videos.filter((v) => v && v.isShort !== false && (pageId === "bikesauto" ? (v.topicSlug === "bikesauto" || (Array.isArray(v.topics) && v.topics.includes("bikesauto"))) : v.channelSlug === pageId)).sort(byNewest);
-
-  function setText(id, value) { const node=document.getElementById(id); if(node) node.textContent=value || ""; }
-  function renderProfiles() {
-    const node=document.getElementById("channelProfiles");
-    if(!node) return;
-    if(channel.isTopic && !(channel.platforms || []).length) { node.innerHTML = '<span class="hub-topic-badge">EDITORIAL TOPIC HUB · NOT A SOCIAL PROFILE</span>'; return; }
-    node.innerHTML=(channel.platforms || []).map((p) => {
-      const url=safeUrl(p.url); if(!url) return "";
-      return '<a class="hub-profile-button" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(p.name)+'</span><b>'+esc(p.handle || "")+'</b><i>Open account ↗</i></a>';
-    }).join("");
-  }
-  function videoCard(video, label, index) {
-    const url=safeUrl(video.videoUrl);
-    const thumb=safeUrl(video.thumbnailUrl);
-    const image=thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy">':'<span class="hub-video-placeholder">▶</span>';
-    const slug=encodeURIComponent(video.slug || "");
-    return '<article class="hub-video-card"><a class="hub-video-image" href="../videos/watch.html?slug='+slug+'" aria-label="Read post: '+esc(video.title)+'">'+image+'</a><div class="hub-video-copy"><span class="hub-label">'+esc(label)+' · '+String(index+1).padStart(2,"0")+'</span><h3>'+esc(video.title || "Untitled Short")+'</h3><p>'+esc(video.summary || "Original Short record. Open the post for available details.")+'</p><div class="hub-video-meta"><span>'+esc(dateText(video.publishedAt))+'</span><span>'+esc(countText(video.views))+' views</span><span>'+esc(video.duration || "Duration unavailable")+'</span></div><div class="hub-video-actions"><a href="../videos/watch.html?slug='+slug+'">Read detailed post ↗</a>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Watch original ↗</a>':"")+'</div></div></article>';
-  }
-  function emptyMessage(kind) {
-    const isYoutube=(channel.platforms || []).some((p) => p.name === "YouTube");
-    let title="Verified video posts are not imported yet.";
-    let detail="Is profile ke public Reels/posts ka verified archive connect hone par yahan ek-ek item aur uska detail page dikhega.";
-    if(isYoutube) {
-      title="Shorts archive data abhi import nahi hua.";
-      detail="Public YouTube Shorts ki metadata import hone ke baad latest, most-viewed ranking aur poora archive yahan dikhega. Koi title, date ya view count guess nahi kiya jayega.";
-    }
-    return '<div class="hub-empty"><span class="hub-empty-mark">✳</span><h3>'+esc(title)+'</h3><p>'+esc(detail)+'</p><small>Channel: '+esc(channel.handle)+' · Content records: 0</small></div>';
-  }
-  function renderVideoSection(id, items, label) {
-    const node=document.getElementById(id); if(!node) return;
-    node.innerHTML=items.length?items.map((v,i)=>videoCard(v,label,i)).join(""):emptyMessage(label);
-  }
-  function renderVideos() {
-    const recent=channelVideos.slice(0,4);
-    const ranked=channelVideos.filter((v)=>Number.isFinite(Number(v.views)) && Number(v.views)>=0 && v.views!==null).sort((a,b)=>Number(b.views)-Number(a.views)).slice(0,4);
-    const all=[...channelVideos].sort(byNewest);
-    renderVideoSection("channelLatest",recent,"LATEST SHORT");
-    renderVideoSection("channelTop",ranked,"MOST VIEWED");
-    const archive=document.getElementById("channelArchive");
-    if(archive) archive.innerHTML=all.length?all.map((v,i)=>videoCard(v,"ARCHIVE",i)).join(""):emptyMessage("ARCHIVE");
-    setText("channelVideoCount",String(channelVideos.length));
-    setText("channelArchiveStatus",channelVideos.length?channelVideos.length+" verified Short records imported":"Verified Shorts archive is waiting for channel data");
-  }
-  function renderPosts() {
-    const node=document.getElementById("channelDailyPosts");
-    const posts=Array.isArray(channel.posts)?channel.posts:[];
-    if(!node) return;
-    node.innerHTML=posts.length?posts.map((post,i)=>{
-      const body=(post.body || []).map((p)=>"<p>"+esc(p)+"</p>").join("");
-      const tags=(post.tags || []).map((tag)=>'<span class="hub-tag">'+esc(tag)+'</span>').join("");
-      return '<article class="hub-daily-card"><div class="hub-daily-top"><span>'+esc(post.type || "DAILY NOTE")+'</span><time datetime="'+esc(post.date || "")+'">'+esc(dateText(post.date))+'</time></div><h3>'+esc(post.title)+'</h3><p class="hub-daily-summary">'+esc(post.summary || "")+'</p><div class="hub-daily-body">'+body+'</div><div class="hub-tags">'+tags+'</div></article>';
-    }).join(""):'<div class="hub-empty"><h3>First daily post is being prepared.</h3><p>Jaise hi verified post publish hoga, yahan date-wise archive banega.</p></div>';
-    setText("channelPostCount",String(posts.length));
-  }
-  function boot() {
-    if(!channel) {
-      const main=document.getElementById("channelHubMain");
-      if(main) main.innerHTML='<section class="wrap hub-not-found"><h1>Channel not found</h1><p>Channel directory par wapas jaakar profile chunein.</p><a href="index.html">Open channel directory ↗</a></section>';
-      return;
-    }
-    document.title=channel.name+" | Akela Daily";
-    const desc=document.querySelector('meta[name="description"]'); if(desc) desc.setAttribute("content",channel.description);
-    setText("channelEyebrow",channel.eyebrow);
-    setText("channelTitle",channel.name);
-    setText("channelTopic",channel.topic);
-    setText("channelIntro",channel.description);
-    setText("channelPurpose",channel.purpose);
-    setText("channelThought",channel.thought);
-    setText("channelFocus",channel.topic);
-    setText("channelVisualLabel",channel.visualLabel || "THE CHANNEL DESK");
-    setText("channelVisualValue",channel.visualValue || channel.name);
-    setText("channelVisualNote",channel.visualNote || "Dedicated content, daily notes and a verified archive for this subject.");
-    setText("channelNameInline",channel.name);
-    setText("channelHandleInline",channel.handle || (channel.isTopic ? "EDITORIAL TOPIC HUB" : ""));
-    const pillars=document.getElementById("channelPillars");
-    if(pillars) pillars.innerHTML=(channel.pillars || []).map((p,i)=>'<article class="hub-pillar-card"><span>'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p></article>').join("");
-    renderProfiles();
-    renderVideos();
-    renderPosts();
-  }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot,{once:true}); else boot();
+(function(){
+"use strict";
+const channels=Array.isArray(window.AKELA_CHANNEL_DATA)?window.AKELA_CHANNEL_DATA:[];
+const pageId=document.body.dataset.channelId||"";
+const channel=channels.find(x=>x.id===pageId);
+const source=Array.isArray(window.AKELA_SHORTS_DATA)?window.AKELA_SHORTS_DATA:[];
+const aliases={bikesauto:"akelayoutuber_bike",akelayoutuberofficial:"akelayoutuber_bike",akelayoutubertech:"akelayoutuber_tech"};
+const videos=source.filter(v=>v.channel===(aliases[pageId]||pageId)).sort((a,b)=>b.upload_date.localeCompare(a.upload_date));
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const dateText=s=>s?new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"Date not supplied";
+const countText=n=>Number(n).toLocaleString("en-IN");
+const postUrl=v=>"/p/"+v.channel+"/"+v.slug+"/";
+function setText(id,value){const n=document.getElementById(id);if(n)n.textContent=value||"";}
+function card(v,label,i){return '<article class="hub-video-card"><a class="hub-video-image" href="'+postUrl(v)+'" aria-label="Read post: '+esc(v.title)+'"><span class="hub-video-placeholder">▶</span></a><div class="hub-video-copy"><span class="hub-label">'+label+(i===undefined?"":" · "+String(i+1).padStart(2,"0"))+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.summary)+'</p><div class="hub-video-meta"><span>'+dateText(v.upload_date)+'</span><span>'+countText(v.view_count)+' views</span></div><div class="hub-video-actions"><a href="'+postUrl(v)+'">Read explainer ↗</a><a href="'+esc(v.short_url)+'" target="_blank" rel="noopener noreferrer">Watch original ↗</a></div></div></article>';}
+function renderVideos(){const latest=videos[0],top=[...videos].sort((a,b)=>b.view_count-a.view_count)[0];const a=document.getElementById("channelLatest"),t=document.getElementById("channelTop"),ar=document.getElementById("channelArchive");if(a)a.innerHTML=latest?card(latest,"LATEST SHORT"):'<div class="hub-empty"><h3>No Shorts mapped to this channel.</h3></div>';if(t)t.innerHTML=top?card(top,"MOST VIEWED"):'<div class="hub-empty"><h3>No ranking data available.</h3></div>';if(ar)ar.innerHTML=videos.length?videos.map((v,i)=>card(v,"ARCHIVE",i)).join(""):'<div class="hub-empty"><h3>Archive is empty.</h3></div>';setText("channelVideoCount",String(videos.length));setText("channelArchiveStatus",videos.length+" verified Shorts loaded from manifest");}
+function renderPosts(){const n=document.getElementById("channelDailyPosts");if(!n||!channel)return;const posts=[...(channel.posts||[])];const latest=videos[0],top=[...videos].sort((a,b)=>b.view_count-a.view_count)[0];if(latest)posts.unshift({date:dateText(latest.upload_date),type:"LATEST SHORT · EXPLAINER",title:latest.title,summary:latest.summary,body:["Latest upload in the supplied manifest. Upload date: "+dateText(latest.upload_date)+". Recorded views: "+countText(latest.view_count)+".","The manifest does not include a transcript or description; no details about unseen footage are asserted."],tags:["Latest upload","YouTube Shorts"],url:postUrl(latest)});if(top&&(!latest||top.video_id!==latest.video_id))posts.unshift({date:dateText(top.upload_date),type:"MOST VIEWED SHORT · DETAIL",title:top.title,summary:top.summary,body:["Highest recorded view_count in the supplied manifest: "+countText(top.view_count)+". Upload date: "+dateText(top.upload_date)+".","This is a metadata ranking only, not a claim about the video's contents or audience sentiment."],tags:["Most viewed","Manifest snapshot"],url:postUrl(top)});n.innerHTML=posts.map(p=>'<article class="hub-daily-card"><div class="hub-daily-top"><span>'+esc(p.type||"DAILY NOTE")+'</span><time>'+esc(p.date||"")+'</time></div><h3>'+esc(p.title)+'</h3><p class="hub-daily-summary">'+esc(p.summary||"")+'</p><div class="hub-daily-body">'+(p.body||[]).map(x=>'<p>'+esc(x)+'</p>').join("")+'</div><div class="hub-tags">'+(p.tags||[]).map(x=>'<span class="hub-tag">'+esc(x)+'</span>').join("")+'</div>'+(p.url?'<a class="hub-profile-button" href="'+p.url+'">Read post ↗</a>':"")+'</article>').join("");}
+function addSwitcher(){const nav=document.querySelector("#mainNav");if(!nav||nav.querySelector(".channel-switcher"))return;const wrap=document.createElement("label");wrap.className="channel-switcher";wrap.innerHTML='<span>CHANNEL</span><select aria-label="Switch channel"><option value="">Switch desk</option>'+channels.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join("")+'</select>';nav.appendChild(wrap);const s=wrap.querySelector("select");s.value=pageId;s.addEventListener("change",()=>{if(s.value)location.href=s.value==="bikesauto"?"bikes-auto.html":s.value+".html";});}
+function boot(){if(!channel)return;document.title=channel.name+" | Akela Daily";const d=document.querySelector('meta[name="description"]');if(d)d.content=channel.description;setText("channelEyebrow",channel.eyebrow);setText("channelTitle",channel.name);setText("channelTopic",channel.topic);setText("channelIntro",channel.description);setText("channelPurpose",channel.purpose);setText("channelThought",channel.thought);setText("channelFocus",channel.topic);setText("channelVisualLabel",channel.visualLabel||"THE CHANNEL DESK");setText("channelVisualValue",channel.visualValue||channel.name);setText("channelVisualNote",channel.visualNote||"");const p=document.getElementById("channelPillars");if(p)p.innerHTML=(channel.pillars||[]).map((x,i)=>'<article class="hub-pillar-card"><span>'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>').join("");addSwitcher();renderVideos();renderPosts();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();

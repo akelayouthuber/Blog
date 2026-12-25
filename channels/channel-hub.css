@@ -321,3 +321,12 @@ body[data-channel-id="unsolvedcasemistry"] .hub-profile-button{border-left:3px s
 .channel-directory-card.topic-auto p{color:#c1c8cd}
 .channel-directory-card.topic-auto h3{color:#fff}
 .channel-directory-card.topic-auto b,.channel-directory-card.topic-auto .directory-platform{color:#ff7b72}
+
+/* Imported Shorts archive: accessible reading and channel switcher */
+body[data-channel-id] .channel-switcher{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+body[data-channel-id] .channel-switcher span{font:700 9px JetBrains Mono,monospace;color:var(--accent)}
+body[data-channel-id] .channel-switcher select{max-width:155px;border:0;background:transparent;color:var(--ink);font:700 11px Inter,sans-serif;outline:none}
+body[data-channel-id] .hub-video-copy p,body[data-channel-id] .hub-daily-body{font-size:16px;line-height:1.75}
+body[data-channel-id] .hub-video-meta{font-size:12px;line-height:1.6}
+body[data-channel-id] .hub-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){body[data-channel-id] .hub-archive-grid{grid-template-columns:1fr}body[data-channel-id] .channel-switcher{width:100%;justify-content:space-between}body[data-channel-id] .channel-switcher select{max-width:none;flex:1}}
