@@ -77,3 +77,22 @@ Edit `site-config.js` to add the verified YouTube, Instagram and Facebook profil
 - The deployed Worker named `akela-daily-blog` currently returns a small placeholder response. It is not yet the publishing API or the central control dashboard.
 - The existing Akela Central Manager has a scheduled Worker, but this website's content queue and Loan Story banking-news queue have not been connected to it.
 - Public publishing must use the owner's required preview/approval workflow. The site pages and ad inventory are not proof of live deployment, ad-network approval, or revenue.
+
+
+## Private vault autopost sync
+The GitHub Actions workflow `.github/workflows/vault-autopost-sync.yml` reads `akela-patch-v41/blog_publish_queue.jsonl` from the private `akelayouthuber/akela-cloud-vault` repository at 09:15 Asia/Kolkata and on manual dispatch.
+- Create a fine-grained GitHub token with **read-only Contents access** to the private vault and save it as the website repository Actions secret `VAULT_SYNC_TOKEN`.
+- Save a Cloudflare API token with **Cloudflare Pages: Edit** permission as `CLOUDFLARE_API_TOKEN`; set repository Actions variable `CLOUDFLARE_ACCOUNT_ID`.
+- The sync is append-only and idempotent by bundle ID and route. It rejects placeholder/self-test records, never writes `shorts_blogs_batch.json`, and checks its SHA-256 before/after. Existing 175 Shorts remain unchanged.
+- Generated article pages are stored under `p/<channel>/<slug>/index.html`, indexed in `blog_posts.json`, and rendered into the home and matching channel feeds.
+
+## AdSense / AdMob configuration
+Set repository Actions variables (public configuration only):
+- `ADSENSE_PUB_ID`: your verified `pub-1234567890123456` publisher ID.
+- `ADSENSE_SLOT_TOP`, `ADSENSE_SLOT_ARTICLE`, `ADSENSE_SLOT_FINANCE`, `ADSENSE_SLOT_FEED`: numeric AdSense ad-unit IDs created in your publisher account.
+- `ADSENSE_AUTO_ADS_ENABLED`: set to `true` only after enabling and reviewing Auto ads in AdSense.
+
+The publisher script and ad slots remain disabled until valid publisher and ad-unit IDs are configured. `ads.txt` and `app-ads.txt` are generated from the publisher ID when configured. AdMob app-ads verification is relevant only if a separate Android app is published; this website does not become an AdMob app by hosting `app-ads.txt`.
+Google-controlled Auto ads anchor units provide their own close control; the website does not imitate or overlay that control. Ad placement and RPM are not guaranteed, and approval depends on original content, site navigation, policy compliance and Google's review.
+
+Before applying for AdSense, add a verified editorial contact email to the Contact page and review the privacy notice against the actual analytics, cookies, consent and advertising services enabled on the site.
