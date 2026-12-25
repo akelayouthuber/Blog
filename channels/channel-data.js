@@ -41,7 +41,7 @@ window.AKELA_CHANNEL_DATA = [
     "posts": [
       {
         "date": "2026-12-25",
-        "type": "Akela Daily · Daily Note",
+        "type": "EDITORIAL STARTER · WEBSITE DRAFT",
         "title": "Information dekhna aasaan hai; samajhna mehnat maangta hai",
         "summary": "Kisi bhi viral baat ko share karne se pehle uska source aur context check karna chhota sa, lekin zaroori step hai.",
         "body": [
@@ -53,9 +53,13 @@ window.AKELA_CHANNEL_DATA = [
           "Critical thinking",
           "Everyday learning",
           "Context"
-        ]
+        ],
+        "status": "draft"
       }
-    ]
+    ],
+    "visualLabel": "EDITORIAL DESK",
+    "visualValue": "Think clearly",
+    "visualNote": "Independent perspective, everyday questions and a calm space for thoughtful learning."
   },
   {
     "id": "akelayoutuberofficial",
@@ -94,7 +98,7 @@ window.AKELA_CHANNEL_DATA = [
     "posts": [
       {
         "date": "2026-12-25",
-        "type": "Akela Daily · Daily Note",
+        "type": "EDITORIAL STARTER · WEBSITE DRAFT",
         "title": "Short video chhota ho, samajh adhuri nahi",
         "summary": "Ek achhe Short ko ek hi central idea par tikna chahiye—bina misleading hook aur bina unsupported promise ke.",
         "body": [
@@ -106,9 +110,13 @@ window.AKELA_CHANNEL_DATA = [
           "YouTube Shorts",
           "Clear communication",
           "Creator standards"
-        ]
+        ],
+        "status": "draft"
       }
-    ]
+    ],
+    "visualLabel": "SHORTS STUDIO",
+    "visualValue": "YT / SHORTS",
+    "visualNote": "Fast, vertical storytelling with a clear point, original links and useful context."
   },
   {
     "id": "akelayoutubertech",
@@ -147,7 +155,7 @@ window.AKELA_CHANNEL_DATA = [
     "posts": [
       {
         "date": "2026-12-25",
-        "type": "Akela Daily · Daily Note",
+        "type": "EDITORIAL STARTER · WEBSITE DRAFT",
         "title": "AI tool use karne se pehle problem define karein",
         "summary": "Tool se pehle task clear karein; warna achha AI bhi vague result de sakta hai.",
         "body": [
@@ -159,9 +167,13 @@ window.AKELA_CHANNEL_DATA = [
           "AI tools",
           "Android",
           "Privacy"
-        ]
+        ],
+        "status": "draft"
       }
-    ]
+    ],
+    "visualLabel": "TECH LAB",
+    "visualValue": "AI / MOBILE",
+    "visualNote": "A digital workbench for AI tools, Android, privacy and technology that solves real problems."
   },
   {
     "id": "bhaikejugad",
@@ -205,7 +217,7 @@ window.AKELA_CHANNEL_DATA = [
     "posts": [
       {
         "date": "2026-12-25",
-        "type": "Akela Daily · Daily Note",
+        "type": "EDITORIAL STARTER · WEBSITE DRAFT",
         "title": "Har jugaad useful nahi—safe bhi hona chahiye",
         "summary": "Kisi bhi shortcut ko recommend karne se pehle uski safety, repeatability aur actual result dekhna chahiye.",
         "body": [
@@ -217,9 +229,13 @@ window.AKELA_CHANNEL_DATA = [
           "Practical tips",
           "Budget solutions",
           "Safety"
-        ]
+        ],
+        "status": "draft"
       }
-    ]
+    ],
+    "visualLabel": "PRACTICAL WORKSHOP",
+    "visualValue": "TEST / FIX / USE",
+    "visualNote": "Simple, affordable ideas, tested for usefulness and safety."
   },
   {
     "id": "bhaikahisab",
@@ -258,7 +274,7 @@ window.AKELA_CHANNEL_DATA = [
     "posts": [
       {
         "date": "2026-12-25",
-        "type": "Akela Daily · Daily Note",
+        "type": "EDITORIAL STARTER · WEBSITE DRAFT",
         "title": "EMI kam hone ka matlab loan sasta hona nahi",
         "summary": "Longer tenure EMI ghata sakta hai, lekin total interest aur repayment badha sakta hai.",
         "body": [
@@ -270,9 +286,13 @@ window.AKELA_CHANNEL_DATA = [
           "EMI",
           "Loan awareness",
           "Personal finance"
-        ]
+        ],
+        "status": "draft"
       }
-    ]
+    ],
+    "visualLabel": "MONEY DESK",
+    "visualValue": "₹ / PLAN / SAVE",
+    "visualNote": "Personal finance explained through budgets, loan costs, EMI, protection and sensible decisions."
   },
   {
     "id": "unsolvedcasemistry",
@@ -311,7 +331,7 @@ window.AKELA_CHANNEL_DATA = [
     "posts": [
       {
         "date": "2026-12-25",
-        "type": "Akela Daily · Daily Note",
+        "type": "EDITORIAL STARTER · WEBSITE DRAFT",
         "title": "Unsolved case padhte waqt fact aur theory alag rakhein",
         "summary": "Ek strong case file chronology, original sources aur clearly marked unanswered questions se banti hai.",
         "body": [
@@ -323,6 +343,62 @@ window.AKELA_CHANNEL_DATA = [
           "Case research",
           "Evidence",
           "Responsible storytelling"
+        ],
+        "status": "draft"
+      }
+    ],
+    "visualLabel": "CASE ARCHIVE",
+    "visualValue": "FACT / FILE / TRACE",
+    "visualNote": "A research desk for timelines, records, evidence and questions that remain unanswered."
+  },
+  {
+    "id": "bikesauto",
+    "name": "Bikes & Auto",
+    "handle": "",
+    "eyebrow": "BIKES & AUTO EDITORIAL DESK",
+    "topic": "Motorcycles · Cars · Riding · Ownership",
+    "isTopic": true,
+    "visualLabel": "ROAD & MACHINE",
+    "visualValue": "RIDE / OWN / MAINTAIN",
+    "visualNote": "Automotive stories for Indian roads, riders and buyers—focused on safety, ownership cost, maintenance and real-world use.",
+    "platforms": [],
+    "description": "Bikes, motorcycles, cars aur everyday mobility ko Indian roads aur Indian budgets ke context mein samajhne ki jagah. Reviews se aage ownership, safety, service aur real-world usability par focus.",
+    "purpose": "Ek vehicle ka decision sirf mileage, top speed ya showroom price se nahi hota. Daily route, road quality, posture, braking, service network, spares, insurance, fuel cost aur resale ko ek saath dekhna chahiye. Current specifications tabhi diye jayenge jab manufacturer ya reliable source se verify ho.",
+    "thought": "“Achhi ride sirf speed se nahi banti—safe handling, reliable maintenance aur total ownership experience bhi utne hi zaroori hain.”",
+    "pillars": [
+      [
+        "Bike & car explainers",
+        "Engine, braking, tyres, features aur specifications ko simple language mein samajhna."
+      ],
+      [
+        "Buying decisions",
+        "On-road price, service network, comfort, spares aur resale ka comparison."
+      ],
+      [
+        "Riding & road safety",
+        "Protective gear, visibility, braking distance aur responsible road behaviour."
+      ],
+      [
+        "Ownership & maintenance",
+        "Service schedule, consumables, fuel cost, insurance aur long-term upkeep."
+      ]
+    ],
+    "posts": [
+      {
+        "date": "2026-12-25",
+        "type": "EDITORIAL STARTER · WEBSITE DRAFT",
+        "status": "draft",
+        "title": "Bike kharidne se pehle total ownership cost dekhein",
+        "summary": "Showroom price ke alawa insurance, fuel, servicing, tyres, parts aur resale ko bhi budget mein shamil karein.",
+        "body": [
+          "Bike ka on-road price decision ka sirf pehla hissa hai. Registration, insurance, accessories aur finance charges milkar initial cost badha sakte hain. Final quotation ko item-wise samajhna zaroori hai.",
+          "Apni monthly running ke hisaab se fuel, periodic service, engine oil, tyres, brake pads, chain-sprocket aur unexpected repairs ka estimate banayein. Authorised service centre aur genuine spares ki availability bhi check karein.",
+          "Test ride mein posture, seat comfort, clutch feel, braking aur low-speed handling dekhein. Manufacturer ki official specifications aur current on-road price verify karein; sirf social-media claims par final decision na lein."
+        ],
+        "tags": [
+          "Bike buying",
+          "Ownership cost",
+          "Road safety"
         ]
       }
     ]
