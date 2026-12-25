@@ -8,14 +8,15 @@
   const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const safeUrl = (value) => { try { const url = new URL(String(value || "")); return ["https:","http:"].includes(url.protocol) ? url.href : ""; } catch (_) { return ""; } };
   const dateText = (value) => { const d = new Date(value); return value && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "Date not supplied"; };
-  const countText = (value) => { const n = Number(value); return Number.isFinite(n) && n >= 0 ? new Intl.NumberFormat("en-IN",{notation:n>=100000?"compact":"standard",maximumFractionDigits:1}).format(n) : "Not supplied"; };
+  const countText = (value) => { if (value === null || value === undefined || value === "") return "Not supplied"; const n = Number(value); return Number.isFinite(n) && n >= 0 ? new Intl.NumberFormat("en-IN",{notation:n>=100000?"compact":"standard",maximumFractionDigits:1}).format(n) : "Not supplied"; };
   const byNewest = (a,b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
-  const channelVideos = videos.filter((v) => v && v.channelSlug === pageId && v.isShort !== false).sort(byNewest);
+  const channelVideos = videos.filter((v) => v && v.isShort !== false && (pageId === "bikesauto" ? (v.topicSlug === "bikesauto" || (Array.isArray(v.topics) && v.topics.includes("bikesauto"))) : v.channelSlug === pageId)).sort(byNewest);
 
   function setText(id, value) { const node=document.getElementById(id); if(node) node.textContent=value || ""; }
   function renderProfiles() {
     const node=document.getElementById("channelProfiles");
     if(!node) return;
+    if(channel.isTopic && !(channel.platforms || []).length) { node.innerHTML = '<span class="hub-topic-badge">EDITORIAL TOPIC HUB · NOT A SOCIAL PROFILE</span>'; return; }
     node.innerHTML=(channel.platforms || []).map((p) => {
       const url=safeUrl(p.url); if(!url) return "";
       return '<a class="hub-profile-button" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(p.name)+'</span><b>'+esc(p.handle || "")+'</b><i>Open account ↗</i></a>';
@@ -79,8 +80,11 @@
     setText("channelPurpose",channel.purpose);
     setText("channelThought",channel.thought);
     setText("channelFocus",channel.topic);
+    setText("channelVisualLabel",channel.visualLabel || "THE CHANNEL DESK");
+    setText("channelVisualValue",channel.visualValue || channel.name);
+    setText("channelVisualNote",channel.visualNote || "Dedicated content, daily notes and a verified archive for this subject.");
     setText("channelNameInline",channel.name);
-    setText("channelHandleInline",channel.handle);
+    setText("channelHandleInline",channel.handle || (channel.isTopic ? "EDITORIAL TOPIC HUB" : ""));
     const pillars=document.getElementById("channelPillars");
     if(pillars) pillars.innerHTML=(channel.pillars || []).map((p,i)=>'<article class="hub-pillar-card"><span>'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p></article>').join("");
     renderProfiles();
