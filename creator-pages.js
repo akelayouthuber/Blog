@@ -79,6 +79,132 @@
     toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
     nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
   }
+
+  const LANGUAGE_OPTIONS = [
+    {value:"hi",label:"हिन्दी"},{value:"en",label:"English"},
+    {value:"as",label:"অসমীয়া"},{value:"awa",label:"अवधी"},{value:"bn",label:"বাংলা"},
+    {value:"bho",label:"भोजपुरी"},{value:"brx",label:"बड़ो"},{value:"doi",label:"डोगरी"},
+    {value:"gu",label:"ગુજરાતી"},{value:"hne",label:"हरियाणवी"},{value:"kn",label:"ಕನ್ನಡ"},
+    {value:"ks-ar",label:"کٲشُر · Kashmiri"},{value:"ks-de",label:"कॉशुर · Kashmiri"},
+    {value:"kha",label:"Khasi"},{value:"lus",label:"Mizo"},{value:"mag",label:"मगही"},
+    {value:"mai",label:"मैथिली"},{value:"ml",label:"മലയാളം"},{value:"mr",label:"मराठी"},
+    {value:"mni-bn",label:"মণিপুরী"},{value:"mni-mt",label:"ꯃꯤꯇꯩꯂꯣꯟ"},
+    {value:"ne",label:"नेपाली"},{value:"or",label:"ଓଡ଼ିଆ"},{value:"pa",label:"ਪੰਜਾਬੀ"},
+    {value:"sa",label:"संस्कृतम्"},{value:"sat",label:"ᱥᱟᱱᱛᱟᱲᱤ"},
+    {value:"sd-ar",label:"سنڌي"},{value:"sd-de",label:"सिन्धी"},
+    {value:"ta",label:"தமிழ்"},{value:"te",label:"తెలుగు"},{value:"ur",label:"اردو"},
+    {value:"ar",label:"العربية"},{value:"zh",label:"中文"},{value:"fr",label:"Français"},
+    {value:"de",label:"Deutsch"},{value:"ja",label:"日本語"},{value:"pt",label:"Português"},
+    {value:"ru",label:"Русский"},{value:"es",label:"Español"}
+  ];
+  const TRANSLATE_API = "https://akela-daily-translator.akela-core.workers.dev/";
+  const ORIGINAL_TEXT = new WeakMap();
+  const TRANSLATION_CACHE = new Map();
+  const NO_TRANSLATE = "script,style,noscript,code,pre,textarea,input,select,option,svg,.brand,.platform-badge,.channel-icon,.large-platform-mark,.creator-play,.watch-play,.video-post-play,.akela-language-switcher,[data-no-translate]";
+  let activeLanguage = "en";
+  function getTextNodes(){
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    let node;
+    while((node=walker.nextNode())){
+      const parent=node.parentElement;
+      if(!parent||parent.closest(NO_TRANSLATE)||parent.closest('[hidden],[aria-hidden="true"]'))continue;
+      if(parent.closest('a[href*="youtube.com"],a[href*="instagram.com"],a[href*="facebook.com"]'))continue;
+      const original=ORIGINAL_TEXT.has(node)?ORIGINAL_TEXT.get(node):node.nodeValue;
+      if(!ORIGINAL_TEXT.has(node))ORIGINAL_TEXT.set(node,original);
+      if(original.trim().length<2||original.length>700||!/[A-Za-z\u0900-\u097F\u0980-\u09FF\u0A80-\u0AFF\u0B80-\u0BFF\u0C00-\u0C7F]/.test(original))continue;
+      nodes.push({node,original});
+    }
+    return nodes;
+  }
+  function makeLanguageControl(){
+    if(document.querySelector(".akela-language-switcher"))return;
+    const wrap=document.createElement("div");
+    wrap.className="akela-language-switcher";
+    wrap.setAttribute("data-no-translate","true");
+    wrap.innerHTML='<label for="akelaLanguageSelect">🌐 भाषा / Language</label><select id="akelaLanguageSelect" aria-label="Choose page language"><optgroup label="भारतीय भाषाएँ"></optgroup><optgroup label="अन्य भाषाएँ"></optgroup></select><small id="akelaLanguageStatus" role="status" aria-live="polite">हिन्दी में दिखाया जा रहा है</small>';
+    const groups=wrap.querySelectorAll("optgroup");
+    LANGUAGE_OPTIONS.forEach(item=>{
+      const option=document.createElement("option");
+      option.value=item.value;option.textContent=item.label;
+      (["ar","zh","fr","de","ja","pt","ru","es","en"].includes(item.value)?groups[1]:groups[0]).appendChild(option);
+    });
+    document.body.appendChild(wrap);
+  }
+  function getDefaultLanguage(){
+    try{
+      const saved=localStorage.getItem("akelaDailyLanguage");
+      if(saved&&LANGUAGE_OPTIONS.some(x=>x.value===saved))return saved;
+    }catch{}
+    const browser=String(navigator.language||"").slice(0,2).toLowerCase();
+    const regional={hi:"hi",bn:"bn",as:"as",gu:"gu",mr:"mr",ta:"ta",te:"te",kn:"kn",ml:"ml",pa:"pa",or:"or",ur:"ur",ne:"ne"};
+    return regional[browser]||"hi";
+  }
+  function getBatches(items){
+    const batches=[];let batch=[],size=0;
+    for(const item of items){
+      const length=item.original.length;
+      if(batch.length&&(batch.length>=12||size+length>4500)){batches.push(batch);batch=[];size=0;}
+      batch.push(item);size+=length;
+    }
+    if(batch.length)batches.push(batch);
+    return batches;
+  }
+  async function translatePage(language){
+    activeLanguage=language;
+    const status=document.getElementById("akelaLanguageStatus");
+    const select=document.getElementById("akelaLanguageSelect");
+    const all=getTextNodes();
+    all.forEach(item=>{item.node.nodeValue=item.original;});
+    document.documentElement.lang=language==="en"?"en":language.split("-")[0];
+    document.documentElement.dir=(language==="ur"||language==="ar"||language==="ks-ar"||language==="sd-ar")?"rtl":"ltr";
+    try{localStorage.setItem("akelaDailyLanguage",language);}catch{}
+    if(select)select.value=language;
+    if(language==="en"){
+      if(status)status.textContent="English · Original text";
+      return;
+    }
+    const todo=all.filter(item=>!TRANSLATION_CACHE.has(language+"|"+item.original));
+    if(status)status.textContent="अनुवाद हो रहा है…";
+    if(select)select.disabled=true;
+    const batches=getBatches(todo);
+    let completed=0,failed=0;
+    try{
+      for(let i=0;i<batches.length;i+=2){
+        const group=batches.slice(i,i+2);
+        const results=await Promise.all(group.map(async batch=>{
+          const response=await fetch(TRANSLATE_API,{
+            method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({targetLang:language,texts:batch.map(x=>x.original)})
+          });
+          if(!response.ok)throw new Error("Translation request failed");
+          const data=await response.json();
+          if(!Array.isArray(data.translations)||data.translations.length!==batch.length)throw new Error("Invalid translation response");
+          return {batch,translations:data.translations};
+        }));
+        results.forEach(result=>{
+          result.batch.forEach((item,index)=>{
+            TRANSLATION_CACHE.set(language+"|"+item.original,String(result.translations[index]||item.original));
+          });
+          completed+=result.batch.length;
+        });
+        if(status)status.textContent="अनुवाद हो रहा है… "+Math.min(completed,all.length)+"/"+all.length;
+      }
+    }catch(error){failed=1;}
+    all.forEach(item=>{
+      const translated=TRANSLATION_CACHE.get(language+"|"+item.original);
+      if(translated)item.node.nodeValue=translated;
+    });
+    if(select)select.disabled=false;
+    if(status)status.textContent=failed?"कुछ सामग्री मूल भाषा में है · पुनः प्रयास करें":(language==="hi"?"हिन्दी में पढ़ रहे हैं":"चुनी हुई भाषा लागू है");
+  }
+  function setupLanguageSwitcher(){
+    makeLanguageControl();
+    const select=document.getElementById("akelaLanguageSelect");
+    if(!select)return;
+    select.addEventListener("change",()=>translatePage(select.value));
+    translatePage(getDefaultLanguage());
+  }
   document.querySelectorAll("[data-year]").forEach(node=>{node.textContent=String(new Date().getFullYear());});
-  setupSharedLinks();renderVideoLists();renderVideoPost();renderBook();if(!window.__AKELA_HOME_APP_READY)setupNavigation();
+  setupSharedLinks();renderVideoLists();renderVideoPost();renderBook();if(!window.__AKELA_HOME_APP_READY)setupNavigation();setupLanguageSwitcher();
 })();
