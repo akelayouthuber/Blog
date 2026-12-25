@@ -11,7 +11,7 @@ function normalizeLinks(){
  const nav=document.querySelector("#mainNav"),footer=document.querySelector(".footer-nav");
  const ensure=(parent,label,href)=>{if(!parent)return;const exists=[...parent.querySelectorAll("a")].some(a=>(a.getAttribute("href")||"").replace(/\/+$/,"")===href.replace(/\/+$/,"")||labelRoute(a)===href);if(!exists){const a=document.createElement("a");a.href=href;a.textContent=label;parent.appendChild(a);}};
  [nav,footer].forEach(parent=>{ensure(parent,"Shorts","/shorts/");ensure(parent,"Loan Story","/loan-story/");ensure(parent,"Books","/books/");});
- if(footer){[["Privacy Policy","/privacy-policy/"],["Terms","/terms/"],["Disclaimer","/disclaimer/"],["About","/about/"],["Contact","/contact/"]].forEach(x=>ensure(footer,x[0],x[1]));}
+ if(footer){[["Privacy Policy","/privacy-policy/"],["Terms","/terms/"],["Disclaimer","/disclaimer/"],["About Me","/about/"],["Contact","/contact/"]].forEach(x=>ensure(footer,x[0],x[1]));}
 }
 function addUniversalLoanStory(){
  const path=location.pathname,isChannel=document.body.hasAttribute("data-channel-id"),isPost=/^\/p\/[^/]+\/[^/]+\/?$/.test(path);
