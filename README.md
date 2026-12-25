@@ -57,3 +57,15 @@ Akela Daily links to the separate Loan Story site for visitors who want personal
 
 ## Advertising placements
 The homepage reserves clearly labelled responsive ad inventory. These are placeholders only; no ad network script, publisher account, or revenue tracking is connected yet. Keep ad units visually separate from navigation, editorial controls, video controls, and enquiry buttons.
+
+
+## Creator ecosystem pages
+- `channels/index.html`: channel directory
+- `channels/youtube.html`, `channels/instagram.html`, `channels/facebook.html`: platform-specific channel information
+- `videos/index.html`: latest uploads and most-viewed library
+- `videos/watch.html?slug=...`: full video article/post template
+- `book.html`: book information and order call-to-action
+- `about.html`: founder's note, purpose and editorial principles
+
+## Owner-managed profile and content configuration
+Edit `site-config.js` to add the verified YouTube, Instagram and Facebook profile URLs and the actual book order URL. Add each real video to `creator-content.js` with its video URL, title, published date, views, thumbnail, article details and sources. Empty/unknown links remain disabled rather than pointing visitors to guessed accounts or stores.
