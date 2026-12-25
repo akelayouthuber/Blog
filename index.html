@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="Akela Daily — Socho. Samjho. Aage Badho. Tech, AI, auto, money aur practical life ki samajh, seedhi Hindi mein.">
+  <title>Akela Daily — Socho. Samjho. Aage Badho.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><span>SOCHO NAYA. SAMAJHO GEHRA. BADHO AAGE.</span><span id="today"></span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Akela Daily home"><span class="brand-mark">A<span>.</span></span><span><strong>AKELA DAILY</strong><small>SOCHO. SAMJHO. AAGE BADHO.</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="mainNav"><a href="#latest">Latest</a><a href="#categories">Categories</a><a href="#watch">Watch</a><a href="#about">About</a></nav>
+    <a class="header-cta" href="#latest">Explore stories <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> IDEAS FOR EVERY GENERATION</div>
+        <h1>Duniya ko sirf dekho mat.<br><em>Samjho bhi.</em></h1>
+        <p>Tech se paison tak, machines se real-life jugaad tak — kaam ki baatein, bina shor aur bina faltu gyaan ke.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#latest">Nayi stories padhein <span>↗</span></a><a class="text-link" href="#categories">Explore topics <span>↓</span></a></div>
+        <div class="hero-note"><span class="note-icon">✳</span><span><strong>Curiosity is power.</strong><small>Har din kuch naya seekhne ke liye.</small></span></div>
+      </div>
+      <div class="hero-art" aria-label="Akela Daily editorial illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div><div class="art-card card-back">THINK<br>BEYOND.</div>
+        <div class="art-card card-front"><span class="card-kicker">THE DAILY NOTE</span><strong>Soch badlo.<br>Possibilities<br>badal jayengi.</strong><span class="card-line"></span><small>AKELA DAILY / 001</small></div>
+        <span class="art-star star-a">✳</span><span class="art-star star-b">✦</span><span class="art-caption">A NEW PERSPECTIVE, EVERY DAY.</span>
+      </div>
+    </section>
+    <div class="ticker"><div>TECH & AI <b>✳</b> BIKES & AUTO <b>✳</b> UNSOLVED FILES <b>✳</b> JUGAAD LAB <b>✳</b> MONEY MATTERS <b>✳</b> TECH & AI <b>✳</b> BIKES & AUTO <b>✳</b> UNSOLVED FILES <b>✳</b></div></div>
+    <section class="section" id="latest">
+      <div class="section-heading"><div><div class="eyebrow">THE READING ROOM / 01</div><h2>Fresh perspective.<br><em>Useful knowledge.</em></h2></div><p>Stories jo aapki curiosity ko jagayein<br>aur soch ko thoda aur aage le jaayein.</p></div>
+      <div class="filter-row" id="filters"><button class="filter active" data-filter="all">All stories</button><button class="filter" data-filter="Tech & AI">Tech & AI</button><button class="filter" data-filter="Bikes & Auto">Bikes & Auto</button><button class="filter" data-filter="Unsolved Files">Unsolved Files</button><button class="filter" data-filter="Jugaad Lab">Jugaad Lab</button><button class="filter" data-filter="Money Matters">Money Matters</button></div>
+      <div class="story-grid" id="storyGrid"></div>
+      <p class="preview-note">Editorial previews — live news feed aur daily publishing abhi connect nahi kiye gaye hain.</p>
+    </section>
+    <section class="category-section" id="categories"><div class="section-heading light-heading"><div><div class="eyebrow">FIND YOUR CURIOSITY / 02</div><h2>Five lanes.<br><em>Infinite learning.</em></h2></div><p>Jo topic aapko excite kare,<br>wahin se shuru kariye.</p></div>
+      <div class="category-grid">
+        <a class="category-tile cat-lime" href="#latest" data-jump="Tech & AI"><span>01 / FUTURE</span><strong>Tech<br>& AI</strong><small>Technology ko simple banayein ↗</small><b>✳</b></a>
+        <a class="category-tile cat-orange" href="#latest" data-jump="Bikes & Auto"><span>02 / MACHINES</span><strong>Bikes<br>& Auto</strong><small>Ride, review aur engineering ↗</small><b>◉</b></a>
+        <a class="category-tile cat-blue" href="#latest" data-jump="Unsolved Files"><span>03 / INVESTIGATE</span><strong>Unsolved<br>Files</strong><small>Facts, context, unanswered questions ↗</small><b>⌕</b></a>
+        <a class="category-tile cat-pink" href="#latest" data-jump="Jugaad Lab"><span>04 / MAKE IT WORK</span><strong>Jugaad<br>Lab</strong><small>Useful ideas for everyday life ↗</small><b>✣</b></a>
+        <a class="category-tile cat-paper" href="#latest" data-jump="Money Matters"><span>05 / SMARTER CHOICES</span><strong>Money<br>Matters</strong><small>Finance ko samjhein, decisions sudharein ↗</small><b>₹</b></a>
+      </div>
+    </section>
+    <section class="video-section" id="watch"><div class="video-copy"><div class="eyebrow">BEYOND THE WORDS / 03</div><h2>Read it.<br><em>Watch it.</em><br>Understand it.</h2><p>Articles ke saath related videos, explainers aur field stories — ek hi jagah.</p><span class="coming-soon">VIDEO LIBRARY · COMING SOON</span></div><div class="video-placeholder"><div class="play-symbol">▶</div><span>AKELA DAILY / WATCH</span><small>Your videos will live here</small></div></section>
+    <section class="manifesto" id="about"><div class="manifesto-mark">A<span>.</span></div><div><div class="eyebrow">A SMALL PROMISE / 04</div><h2>Less noise.<br><em>More understanding.</em></h2><p>Akela Daily ka maksad sirf content bharna nahi. Hum chahte hain ki har story aapko kuch samjhaye — imaandari se, aasaan zubaan mein, aur zaroori context ke saath.</p></div><div class="manifesto-side">INDEPENDENT<br>CURIOUS<br>RESPONSIBLE</div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">A<span>.</span></span><span><strong>AKELA DAILY</strong><small>SOCHO. SAMJHO. AAGE BADHO.</small></span></a><span>© <span id="year"></span> Akela Daily. Built for curious minds.</span><div class="social-links"><a href="#" aria-label="YouTube">YouTube</a><a href="#" aria-label="Facebook">Facebook</a><a href="#" aria-label="Instagram">Instagram</a></div></footer>
+  <dialog id="articleDialog"><button class="dialog-close" id="dialogClose" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
