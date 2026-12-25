@@ -1,0 +1,61 @@
+name: Akela Daily — Vault Autopost Sync
+on:
+  schedule:
+    # 03:45 UTC = 09:15 Asia/Kolkata
+    - cron: "45 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: akela-daily-vault-sync
+  cancel-in-progress: false
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout private autopost vault (read-only token)
+        uses: actions/checkout@v4
+        with:
+          repository: akelayouthuber/akela-cloud-vault
+          ref: main
+          path: vault
+          token: \${{ secrets.VAULT_SYNC_TOKEN }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync only new, validated queue entries
+        id: sync
+        env:
+          ADSENSE_PUB_ID: \${{ vars.ADSENSE_PUB_ID }}
+          ADSENSE_SLOT_TOP: \${{ vars.ADSENSE_SLOT_TOP }}
+          ADSENSE_SLOT_ARTICLE: \${{ vars.ADSENSE_SLOT_ARTICLE }}
+          ADSENSE_SLOT_FINANCE: \${{ vars.ADSENSE_SLOT_FINANCE }}
+          ADSENSE_SLOT_FEED: \${{ vars.ADSENSE_SLOT_FEED }}
+          ADSENSE_AUTO_ADS_ENABLED: \${{ vars.ADSENSE_AUTO_ADS_ENABLED }}
+        run: python tools/sync_vault_posts.py --queue vault/akela-patch-v41/blog_publish_queue.jsonl
+      - name: Commit generated pages and content index
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "akela-daily-autopost[bot]"
+          git config user.email "akela-daily-autopost[bot]@users.noreply.github.com"
+          git add blog_posts.json p/*/*/index.html ads-config.js ads.txt app-ads.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "autopost: publish new validated vault entries"
+            git push origin HEAD:main
+          fi
+      - name: Deploy production to Cloudflare Pages
+        if: steps.sync.outputs.changed == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: \${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=akela-daily --branch=main
+      - name: Report safe no-op
+        if: steps.sync.outputs.changed != 'true'
+        run: echo "No new valid posts. Existing Shorts archive and production site were not changed."
