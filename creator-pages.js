@@ -5,7 +5,7 @@
   const curatedVideos = Array.isArray(content.videos) ? content.videos : [];
   const manifestVideos = Array.isArray(window.AKELA_SHORTS_DATA) ? window.AKELA_SHORTS_DATA.map(function(item) {
     return { slug:item.slug, title:item.title, platform:"youtube-shorts", isShort:true,
-      videoUrl:"https://www.youtube.com/shorts/"+item.video_id, publishedAt:item.upload_date, views:item.view_count, duration:"",
+      videoUrl:"https://www.youtube.com/shorts/"+item.video_id, publishedAt:item.upload_date ? item.upload_date.slice(0,4)+"-"+item.upload_date.slice(4,6)+"-"+item.upload_date.slice(6,8) : "", views:item.view_count, duration:"",
       category:item.channel, thumbnailUrl:"https://i.ytimg.com/vi/"+item.video_id+"/hqdefault.jpg", summary:item.summary,
       descriptionSource:"youtube-shorts", article:["This archive card uses the supplied verified Shorts manifest metadata.","No transcript or full video description was supplied; no unseen video content is inferred."],
       keyPoints:[], sources:[], tags:["YouTube Shorts","Verified manifest"] };
