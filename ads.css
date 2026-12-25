@@ -2,7 +2,7 @@
 .ad-slot[data-ad-enabled="true"]{display:block;position:relative;min-height:250px;margin:28px auto;padding:10px;max-width:1200px;box-sizing:border-box;contain:layout paint;overflow:hidden;border:1px solid #e4e8e1;border-radius:16px;background:rgba(250,250,246,.72)}
 .ad-slot[data-ad-enabled="true"]::before{content:"ADVERTISEMENT";display:block;margin:0 0 8px;color:#8b938b;font:700 8px/1.4 'DM Sans',sans-serif;letter-spacing:1.4px;text-align:center}
 .ad-slot[data-ad-enabled="true"] ins.adsbygoogle{display:block;min-height:220px;width:100%}
-.ad-slot[data-ad-enabled="true"][data-ad-placement="top"]{min-height:100px;max-width:970px}
+.ad-slot[data-ad-enabled="true"][data-ad-placement="top"]{min-height:280px;max-width:970px}
 .ad-slot[data-ad-enabled="true"][data-ad-placement="article"]{min-height:280px;margin:26px 0}
 .ad-slot[data-ad-enabled="true"][data-ad-placement="finance"]{min-height:280px;margin:32px auto}
 .ad-slot[data-ad-enabled="true"][data-ad-placement="feed"]{min-height:250px}
