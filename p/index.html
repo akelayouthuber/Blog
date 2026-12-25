@@ -15,7 +15,7 @@
 <div class="topline"><span class="topline-label"><span class="live-dot"></span> AKELA DAILY · VERIFIED SHORTS ARCHIVE</span><span>SOCHO. SAMJHO. AAGE BADHO.</span></div>
 <header class="site-header">
 <a class="brand" href="/"><span class="brand-symbol">a<span>.</span></span><span class="brand-wordmark"><strong>AKELA DAILY</strong><small>SOCHO. SAMJHO. AAGE BADHO.</small></span></a>
-<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+<button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
 <nav id="mainNav" aria-label="Main navigation"><a href="/#latest">Stories</a><a href="/shorts/">Shorts</a><a href="/channels/">Channels</a><a href="/loan-story/">Loan Story</a><a href="/books/">Books</a></nav>
 <a class="header-cta" href="/shorts/">Shorts Library ↗</a>
 </header>
@@ -39,6 +39,20 @@
 "use strict";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const path=location.pathname.split("/").filter(Boolean), channel=path[1]||"", slug=path[2]||"";
+const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
+if(menuToggle&&mainNav){
+ menuToggle.addEventListener("click",()=>{
+  const open=menuToggle.getAttribute("aria-expanded")!=="true";
+  menuToggle.setAttribute("aria-expanded",String(open));
+  menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  mainNav.classList.toggle("open",open);
+ });
+ mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.setAttribute("aria-label","Open navigation");
+  mainNav.classList.remove("open");
+ }));
+}
 const showError=message=>{document.getElementById("title").textContent="Short not found";document.getElementById("body").innerHTML='<p class="post-error">'+esc(message)+'</p>';document.getElementById("summary").textContent="The requested archive record could not be loaded.";};
 fetch("/shorts_blogs_batch.json",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("Archive request failed ("+response.status+")");return response.json();}).then(items=>{
  if(!Array.isArray(items))throw new Error("Archive format is invalid.");
