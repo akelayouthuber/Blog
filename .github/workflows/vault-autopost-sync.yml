@@ -39,8 +39,17 @@ jobs:
           ADSENSE_SLOT_FEED: \${{ vars.ADSENSE_SLOT_FEED }}
           ADSENSE_AUTO_ADS_ENABLED: \${{ vars.ADSENSE_AUTO_ADS_ENABLED }}
         run: python tools/sync_vault_posts.py --queue vault/akela-patch-v41/blog_publish_queue.jsonl
+      - name: Detect generated or configuration changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain --untracked-files=all | grep -v '^?? vault/' || true)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Commit generated pages and content index
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.changes.outputs.changed == 'true'
         run: |
           git config user.name "akela-daily-autopost[bot]"
           git config user.email "akela-daily-autopost[bot]@users.noreply.github.com"
@@ -50,12 +59,12 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Deploy production to Cloudflare Pages
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.changes.outputs.changed == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: \${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy . --project-name=akela-daily --branch=main
       - name: Report safe no-op
-        if: steps.sync.outputs.changed != 'true'
+        if: steps.changes.outputs.changed != 'true'
         run: echo "No new valid posts. Existing Shorts archive and production site were not changed."
