@@ -223,4 +223,5 @@
   }
   document.querySelectorAll("[data-year]").forEach(node=>{node.textContent=String(new Date().getFullYear());});
   setupSharedLinks();renderVideoLists();renderVideoPost();renderBook();if(!window.__AKELA_HOME_APP_READY)setupNavigation();setupLanguageSwitcher();
+  const enhancementScript=document.createElement("script");enhancementScript.src="/site-enhancements.js";enhancementScript.async=false;document.body.appendChild(enhancementScript);
 })();
