@@ -27,9 +27,11 @@ function init(){
  function addFeedSlots(){
   const containers=[document.getElementById("storyGrid"),document.getElementById("channelArchive"),document.getElementById("channelDailyPosts"),document.getElementById("allVideos"),document.getElementById("latestVideos")].filter(Boolean);
   containers.forEach(container=>{
-   container.querySelectorAll(":scope > .ad-feed-card").forEach(n=>n.remove());
    const cards=[...container.children].filter(n=>n.matches("article,.story-card,.video-post-card,.hub-video-card,.hub-daily-card"));
+   if(container.dataset.adCardCount===String(cards.length))return;
+   container.querySelectorAll(":scope > .ad-feed-card").forEach(n=>n.remove());
    for(let i=6;i<cards.length;i+=6){const slot=makeSlot("feed");if(!slot)break;const li=document.createElement("div");li.className="ad-feed-card";li.appendChild(slot);insertAfter(li,cards[i-1]);}
+   container.dataset.adCardCount=String(cards.length);
   });
  }
  addFeedSlots();if("MutationObserver"in window){const mo=new MutationObserver(()=>{clearTimeout(window.__akelaAdRefresh);window.__akelaAdRefresh=setTimeout(addFeedSlots,180);});["storyGrid","channelArchive","channelDailyPosts","allVideos","latestVideos"].forEach(id=>{const n=document.getElementById(id);if(n)mo.observe(n,{childList:true,subtree:false});});}
