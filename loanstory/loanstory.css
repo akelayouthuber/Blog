@@ -1,4 +1,46 @@
 
+/* Loan Story — premium navy / banking blue / emerald consultation UI */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+.loan-story-page{--loan-navy:#0F172A;--loan-blue:#1E40AF;--loan-emerald:#059669;--loan-gold:#D97706;--loan-bg:#F1F5F9;background:var(--loan-bg);font:16px/1.75 Inter,"Noto Sans Devanagari",sans-serif}
+.loan-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px)}
+.loan-header nav a{padding:9px 12px;border-radius:999px;text-decoration:none;font-weight:700}
+.loan-header nav a:hover{background:#e8eefb}
+.loan-hero{background:radial-gradient(circle at 82% 10%,#1e40af88,transparent 35%),linear-gradient(120deg,#0F172A,#1E3A8A 65%,#065f46)}
+.loan-hero h1,.loan-section h2,.loan-process h2,.loan-cta-card h2{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.loan-button{border-radius:999px}
+.loan-callback-section{padding:clamp(58px,8vw,96px) 0;background:linear-gradient(145deg,#e7edf5,#f8fafc)}
+.loan-callback-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(28px,5vw,70px);align-items:start}
+.loan-callback-copy h2{margin:16px 0;color:#0F172A;font:800 clamp(38px,5vw,60px)/1.05 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.045em}
+.loan-callback-copy h2 em{color:#1E40AF;font-style:normal}
+.loan-callback-copy>p{color:#526174;font-size:16px;line-height:1.8}
+.loan-trust-grid{display:grid;gap:12px;margin:28px 0}
+.loan-trust-card{display:grid;grid-template-columns:42px 1fr;gap:3px 12px;padding:16px;border:1px solid #d7e0eb;border-radius:14px;background:#fff;box-shadow:0 8px 22px #0f172a0a}
+.loan-trust-card span{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e5f4ee;color:#065F46;font:800 12px "JetBrains Mono",monospace}
+.loan-trust-card strong{color:#0F172A;font-size:14px}
+.loan-trust-card small{color:#64748b;font-size:12px}
+.loan-whatsapp-direct{display:inline-flex;gap:18px;padding:13px 19px;border-radius:999px;background:#075e54;color:#fff;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 22px #075e5428}
+.loan-callback-form{display:grid;gap:16px;padding:clamp(20px,4vw,34px);border:1px solid #dbe3ec;border-radius:22px;background:#fff;box-shadow:0 22px 65px #0f172a12}
+.loan-form-heading{padding-bottom:12px;border-bottom:1px solid #e7edf3}
+.loan-form-heading>span{color:#1E40AF;font:800 9px "JetBrains Mono",monospace;letter-spacing:1.3px}
+.loan-form-heading h3{margin:9px 0 3px;color:#0F172A;font:800 25px/1.2 "Plus Jakarta Sans",Inter,sans-serif}
+.loan-form-heading p{margin:0;color:#64748b;font-size:12px}
+.loan-callback-form label{display:grid;gap:7px;color:#233247;font-size:12px;font-weight:800}
+.loan-callback-form input,.loan-callback-form select,.loan-callback-form textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font:500 14px Inter,sans-serif;outline:none}
+.loan-callback-form textarea{min-height:100px;resize:vertical}
+.loan-callback-form input:focus,.loan-callback-form select:focus,.loan-callback-form textarea:focus{border-color:#1E40AF;box-shadow:0 0 0 3px #1e40af1a;background:#fff}
+.loan-callback-form label small{color:#64748b;font-size:10px;font-weight:500}
+.loan-form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.loan-submit{width:100%;border:0;cursor:pointer;font:800 12px Inter,sans-serif}
+.loan-form-status{margin:0;color:#065F46;font-size:12px;line-height:1.6}
+.loan-form-status.is-error{color:#9a3412}
+.loan-form-privacy{margin:0;padding:13px;border-radius:10px;background:#f1f5f9;color:#526174;font-size:10px;line-height:1.7}
+.loan-mail-fallback{color:#1E40AF;font-size:11px;font-weight:800;text-decoration:none}
+.loan-mail-fallback:hover{text-decoration:underline}
+.loan-disclaimer{padding:16px;border:1px solid #dbe3ec;border-radius:12px;background:#fff}
+.loan-footer{background:#0F172A}
+@media(max-width:760px){.loan-callback-grid{grid-template-columns:1fr}.loan-form-row{grid-template-columns:1fr}.loan-callback-form{padding:20px}.loan-callback-copy h2{font-size:42px}}
+
+
 /* LOAN STORY — dedicated banking, credit and personal-finance identity */
 .loan-story-page{
   --loan-navy:#0b1e35;--loan-blue:#17659e;--loan-teal:#0d8b73;
