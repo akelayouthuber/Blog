@@ -54,7 +54,23 @@ if(menuToggle&&mainNav){
  }));
 }
 const showError=message=>{document.getElementById("title").textContent="Short not found";document.getElementById("body").innerHTML='<p class="post-error">'+esc(message)+'</p>';document.getElementById("summary").textContent="The requested archive record could not be loaded.";};
-fetch("/shorts_blogs_batch.json",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("Archive request failed ("+response.status+")");return response.json();}).then(items=>{
+fetch("/blog_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(blogPosts=>{
+ const post=Array.isArray(blogPosts)?blogPosts.find(item=>item.channel===channel&&item.slug===slug):null;
+ if(post){
+  document.title=(post.title||"Article")+" | Akela Daily";
+  document.getElementById("title").textContent=post.title||"Akela Daily article";
+  document.getElementById("summary").textContent=post.summary||"";
+  document.getElementById("meta").innerHTML="<span>"+esc(post.channel_name||channel)+"</span><span>"+esc(post.date||"Date not supplied")+"</span><span>Editorial article</span>";
+  const paragraphs=String(post.body_md||"").split(/\\n\\s*\\n/).filter(Boolean);
+  document.getElementById("body").innerHTML=paragraphs.map(p=>"<p>"+esc(p.replace(/^#+\\s*/gm,""))+"</p>").join("")||"<p>Article content will be updated after editorial review.</p>";
+  const watch=document.getElementById("watch"),url=String(post.video_url||"");
+  if(/^https:\\/\\/(?:www\\.)?youtube\\.com\\/(?:shorts\\/|watch\\?v=)[A-Za-z0-9_-]{11}$/.test(url)||/^https:\\/\\/youtu\\.be\\/[A-Za-z0-9_-]{11}$/.test(url)){watch.href=url;watch.hidden=false;}else watch.hidden=true;
+  document.getElementById("thumbnailLink").hidden=true;
+  document.getElementById("footer").textContent=post.footer||"Akela Daily · Editorial article";
+  return null;
+ }
+ return fetch("/shorts_blogs_batch.json",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("Archive request failed ("+response.status+")");return response.json();});
+}).then(items=>{if(!items)return;
  if(!Array.isArray(items))throw new Error("Archive format is invalid.");
  const v=items.find(item=>item.channel===channel&&item.slug===slug);
  if(!v){showError("No matching record exists in the verified Shorts manifest.");return;}
