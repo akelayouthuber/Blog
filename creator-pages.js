@@ -18,7 +18,7 @@
     document.querySelectorAll("[data-profile-button]").forEach((button) => {
       const platform=button.dataset.profileButton, profile=profiles[platform]||{}, url=safeHttpUrl(profile.url);
       if(url){button.href=url;button.target="_blank";button.rel="noopener noreferrer";button.classList.remove("is-disabled");button.removeAttribute("aria-disabled");button.title=profile.handle||profile.displayName||"";}
-      else{button.removeAttribute("href");button.classList.add("is-disabled");button.setAttribute("aria-disabled","true");button.textContent="Official profile link will be added after verification";}
+      else{button.removeAttribute("href");button.classList.add("is-disabled");button.setAttribute("aria-disabled","true");button.textContent=platform==="facebook"?"Facebook profile link not verified yet":"Official profile link will be added after verification";}
     });
     document.querySelectorAll("[data-profile-state]").forEach((item) => {
       const profile=profiles[item.dataset.profileState]||{}, url=safeHttpUrl(profile.url);
