@@ -1,34 +1,29 @@
-# Akela Daily — Channel content guide
+# Akela Daily — Channel hubs and content archive
 
-## Channel page structure
-Each channel has a page under `channels/<slug>.html`. Shared definitions live in `channels/channel-data.js`:
-- `purpose` and `thought` define that channel's subject-specific editorial direction.
-- `pillars` list the topics that belong on that channel.
-- `posts` contains the website's daily editorial notes. Add new items at the beginning of the array; use a real publication date and the full post body.
-- `creator-content.js` stores Shorts with a `channelSlug`. The hub automatically shows latest videos, most-viewed videos and the complete archive.
+## Distinct pages and themes
+- `channels/akelayoutuber.html`: editorial / independent thinking.
+- `channels/akelayoutuberofficial.html`: YouTube Shorts studio.
+- `channels/akelayoutubertech.html`: technology / AI / digital tools.
+- `channels/bhaikejugad.html`: practical workshop / tested tips.
+- `channels/bhaikahisab.html`: banking, money and personal-finance education.
+- `channels/unsolvedcasemistry.html`: evidence-led case archive.
+- `channels/bikes-auto.html`: automotive editorial topic hub (not a separate social account).
 
-## Public YouTube Shorts import
-Run `tools/export_all_channel_shorts.py` in Termux after installing yt-dlp:
+The theme rules are in `channels/channel-hub.css`; page content lives in `channels/channel-data.js`.
+
+## Daily website posts
+Each channel has a `posts` list in `channels/channel-data.js`. Starter posts are labelled `EDITORIAL STARTER · WEBSITE DRAFT`; they are not claims of actual social uploads. Replace or add them only when a post is ready to publish.
+
+## Public YouTube Shorts archive
+Run in Termux:
 ```sh
 python -m pip install --upgrade yt-dlp
 python tools/export_all_channel_shorts.py
 ```
 
-The exporter reads public Shorts metadata only and does not download video/audio or access private/unlisted uploads. It creates a backup before replacing its output. Copy the generated `creator-content.js` into the site repository root, review the records, then publish the site. Do not add guessed view counts or dates.
+The exporter reads public Shorts metadata from the three configured YouTube Shorts tabs with `--skip-download`. It does not download video/audio or access private/unlisted uploads. It makes a backup and exports titles, dates, descriptions, thumbnails, source links and available view/like counts to `creator-content.js`.
+
+Copy the generated `creator-content.js` into the repository root after reviewing it. The hub uses `channelSlug` to place Shorts on the correct page. To include a motorcycle Short in the Bikes & Auto hub, add `topicSlug: "bikesauto"` after reviewing that Short. Do not guess counts, dates or topics.
 
 ## Instagram
-Instagram handles are linked to their individual channel hubs. Public Reels/post metadata is not automatically imported by this static site. Add verified posts to that channel's `posts` array or introduce an approved official API integration; do not scrape private content or invent upload records.
-
-## Daily publishing
-A new daily website post is an object inside the matching channel's `posts` array:
-```js
-{
-  date: "YYYY-MM-DD",
-  type: "Akela Daily · Daily Note",
-  title: "Post title",
-  summary: "Short introduction",
-  body: ["Paragraph one", "Paragraph two"],
-  tags: ["Topic one", "Topic two"]
-}
-```
-These are website posts. They must not be presented as Instagram or YouTube uploads unless separately published there.
+Instagram profiles link directly from their channel hub. Public Reels/posts are not automatically imported into this static site yet. Add verified post records to the relevant channel's `posts` data or use an approved official API integration. Do not present a website editorial note as an Instagram upload unless it was separately published there.
